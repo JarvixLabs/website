@@ -26,11 +26,31 @@ Header and footer are duplicated in every page: change them in every HTML file (
 
 ## Run locally
 
-```bash
-python3 -m http.server 8000
-```
+No install or build step is needed. You only need Python 3, which macOS and most Linux systems already have (check with `python3 --version`).
 
-Open <http://localhost:8000/>. Don't open the files directly (`file://`): root-absolute paths won't resolve.
+1. Get the code (skip if you already have it):
+
+   ```bash
+   git clone git@github.com:JarvixLabs/website.git
+   cd website
+   ```
+
+2. Start a local web server from the repo root:
+
+   ```bash
+   python3 -m http.server 8000
+   ```
+
+3. Open <http://localhost:8000/> in a browser. Pages reload from disk, so after editing a file just refresh (use a hard refresh, Cmd+Shift+R, if a CSS change doesn't show).
+
+4. Stop the server with Ctrl+C.
+
+Notes:
+
+- Run the server from the repo root, and don't open the HTML files directly (`file://`). Links and asset paths are root-absolute (`/style.css`), so they only resolve when served from a domain root.
+- If port 8000 is busy, use another one: `python3 -m http.server 8080`.
+- To check the site on a phone, start the server with `python3 -m http.server 8000 --bind 0.0.0.0`, then open `http://<your-computer's-LAN-IP>:8000/` on a phone on the same Wi-Fi (on macOS, `ipconfig getifaddr en0` prints the IP).
+- Submitting the contact form locally sends a real enquiry to `contact@jarvix.in`. The redirect to `/thank-you/` works locally too.
 
 ## Contact form
 
