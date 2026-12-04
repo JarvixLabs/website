@@ -8,7 +8,7 @@ Plain HTML + CSS, no build step, hosted on GitHub Pages at <https://jarvix.in>.
 | Path | URL | What |
 |---|---|---|
 | `index.html` | `/` | Home: hero, services overview, how we work, why Jarvix, who we work with |
-| `services.html` | `/services.html` | 7 services, each with an anchor (`#platform`, `#devops`, `#sre`, `#observability`, `#ai`, `#mlops`, `#cloud`) |
+| `services.html` | `/services.html` | 8 services, each with an anchor (`#platform`, `#devops`, `#sre`, `#observability`, `#ai`, `#mlops`, `#cloud`, `#maturity`) |
 | `about.html` | `/about.html` | Mission, principles, engagement models |
 | `contact/index.html` | `/contact/` | Contact form (Web3Forms), email, office address |
 | `thank-you/index.html` | `/thank-you/` | Shown after a successful form submission (`noindex`) |

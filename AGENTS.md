@@ -31,6 +31,7 @@ Guidance for AI coding agents working on this repo. See `README.md` for structur
   5. AI Platforms & Agents (includes agentic AI for incident analysis)
   6. MLOps
   7. Cloud Migration & Optimisation (multi-cloud, hybrid, on-prem to cloud, FinOps)
+  8. Engineering Maturity Assessment (Jarvix's own five-level scale where level 5 is engineering with AI; levels are numbered, not named. Never call it a CMMI appraisal: CMMI is an ISACA trademark and formal appraisals need authorised appraisers. Do not reuse Caizin's level names, domain names or AI-lens names.)
 - **No invented proof.** No fake case studies, client logos, testimonials, metrics, certifications or partner badges.
   Add them only when the owner supplies real ones.
 - Avoid claims that can't be backed up yet: 24x7 on-call, named compliance standards, "before customers notice".
