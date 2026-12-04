@@ -15,9 +15,11 @@ Plain HTML + CSS, no build step, hosted on GitHub Pages at <https://jarvix.in>.
 | `privacy/index.html` | `/privacy/` | Privacy policy (DPDP Act 2023) |
 | `blog/index.html` | `/blog/` | Blog listing, newest first |
 | `blog/<slug>/index.html` | `/blog/<slug>/` | One folder per article |
+| `404.html` | any missing URL | Branded not-found page (served automatically by GitHub Pages, `noindex`) |
 | `sitemap.xml`, `robots.txt` | | For search engines; list every public page |
+| `check.py` | | Pre-push checks: run `python3 check.py` (identical header/footer, links, anchors, sitemap, blog filter chips) |
 | `style.css` | | Shared styles; brand colours are CSS variables in `:root` |
-| `assets/` | | `logo.png`, `favicon.png`, `logos/` (tool logos used in blog diagrams) |
+| `assets/` | | `logo.png`, `favicon.png`, `og.jpg` (social share image), `fonts/` (self-hosted Inter), `logos/` (tool logos used in blog diagrams) |
 | `CNAME` | | Custom domain for GitHub Pages (`jarvix.in`) |
 | `_config.yml` | | Keeps `README.md` / `AGENTS.md` off the live site |
 

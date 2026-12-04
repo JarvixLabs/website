@@ -12,6 +12,7 @@ Guidance for AI coding agents working on this repo. See `README.md` for structur
 - **Keep it plain HTML/CSS.** No frameworks, build tools or dependencies. Header and footer are duplicated in every
   page, so update every HTML file (`index.html`, `services.html`, `about.html`, `contact/`, `thank-you/`, `privacy/`, `blog/` and each post).
 - Use root-absolute links and asset paths (`/style.css`, `/contact/`).
+- Run `python3 check.py` before reporting a change as done; it must print `OK`. Fonts are self-hosted (`assets/fonts/`), so don't add Google Fonts or other third-party requests (the privacy policy says there are none).
 - Before reporting a change as done, serve locally (`python3 -m http.server`) and check the pages load. Screenshot
   with headless Chrome when the layout changes.
 

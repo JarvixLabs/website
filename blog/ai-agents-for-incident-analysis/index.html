@@ -9,16 +9,16 @@
   <meta property="og:title" content="Using AI Agents for Incident Analysis: Architecture and Guardrails | Jarvix Blog">
   <meta property="og:description" content="How AI agents can speed up incident investigation: a reference architecture, the tools agents need, guardrails for safe operation, and how to roll them out step by step.">
   <meta property="og:url" content="https://jarvix.in/blog/ai-agents-for-incident-analysis/">
-  <meta property="og:image" content="https://jarvix.in/assets/logo.png">
+  <meta property="og:image" content="https://jarvix.in/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
   <meta property="og:site_name" content="Jarvix">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:type" content="article">
   <meta property="article:published_time" content="2026-11-24">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Using AI Agents for Incident Analysis: Architecture and Guardrails", "description": "How AI agents can speed up incident investigation: a reference architecture, the tools agents need, guardrails for safe operation, and how to roll them out step by step.", "datePublished": "2026-11-24", "dateModified": "2026-11-24", "author": {"@type": "Organization", "name": "Jarvix Engineering", "url": "https://jarvix.in"}, "publisher": {"@type": "Organization", "name": "Jarvix Technology Solutions Private Limited", "logo": {"@type": "ImageObject", "url": "https://jarvix.in/assets/logo.png"}}, "mainEntityOfPage": "https://jarvix.in/blog/ai-agents-for-incident-analysis/", "keywords": "AI Agents, SRE, Incident Management"}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://jarvix.in/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://jarvix.in/blog/"}, {"@type": "ListItem", "position": 3, "name": "Using AI Agents for Incident Analysis: Architecture and Guardrails", "item": "https://jarvix.in/blog/ai-agents-for-incident-analysis/"}]}</script>
   <link rel="icon" href="/assets/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -40,15 +40,15 @@
 <main>
   <section class="page-hero">
     <div class="wrap">
-      <nav class="eyebrow" aria-label="Breadcrumb"><a href="/" style="color:inherit;text-decoration:none">Home</a> › <a href="/blog/" style="color:inherit;text-decoration:none">Blog</a> › <a href="/blog/?tag=ai-agents" style="color:inherit;text-decoration:none">AI Agents</a></nav>
-      <h1 style="font-size:clamp(1.9rem,4.2vw,2.8rem);max-width:900px">Using AI Agents for Incident Analysis: Architecture and Guardrails</h1>
+      <nav class="eyebrow" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blog/">Blog</a> › <a href="/blog/?tag=ai-agents">AI Agents</a></nav>
+      <h1 class="post-title">Using AI Agents for Incident Analysis: Architecture and Guardrails</h1>
       <p class="meta">By Jarvix Engineering · <time datetime="2026-11-24">24 November 2026</time> · 4 min read</p>
       <div class="tools"><span class="tools-label">Tools covered</span><span><img src="/assets/logos/prometheus.svg" alt="" width="20" height="20">Prometheus</span><span><img src="/assets/logos/grafana.svg" alt="" width="20" height="20">Grafana</span><span><img src="/assets/logos/kubernetes.svg" alt="" width="20" height="20">Kubernetes</span><span><img src="/assets/logos/github.svg" alt="" width="20" height="20">GitHub</span><span><img src="/assets/logos/argo.svg" alt="" width="20" height="20">Argo CD</span><span><img src="/assets/logos/pagerduty.svg" alt="" width="20" height="20">PagerDuty</span><span><img src="/assets/logos/slack.svg" alt="" width="20" height="20">Slack</span></div>
       <div class="tagchips"><span class="tools-label">Topics</span><a href="/blog/?tag=ai-agents">AI Agents</a><a href="/blog/?tag=sre">SRE</a><a href="/blog/?tag=incident-management">Incident Management</a></div>
     </div>
   </section>
 
-  <section style="padding-top:56px">
+  <section class="post-body">
     <div class="wrap post-layout">
       <article class="article">
 <p>When an incident starts, the first 15 to 30 minutes are often spent gathering context: which alerts fired, what changed recently, which dashboards look wrong, which logs show errors. It is repetitive work under pressure, and it is exactly the kind of work that <strong>AI agents</strong>, large language models that can call tools and reason over the results, are now good at.</p>
@@ -126,7 +126,7 @@ Suggested next step: roll back checkout to v2.40.3 (requires approval).</code></
 <p>Begin with good observability and clean change history, because an agent can only reason over the data it can reach. Then build a small set of read-only tools, run in shadow mode for a few weeks, and expand only when the results earn your team's trust.</p>
 
         <div class="callout">
-          <h3 style="margin-top:0">Need help with AI platforms &amp; agents?</h3>
+          <h3>Need help with AI platforms &amp; agents?</h3>
           <p>Jarvix helps teams design, build and run this in production. See our <a href="/services.html#ai">AI Platforms &amp; Agents</a> services or <a href="/contact/">book a consultation</a>.</p>
         </div>
 
@@ -151,10 +151,10 @@ Suggested next step: roll back checkout to v2.40.3 (requires approval).</code></
             <li><a href="#getting-started">Getting started</a></li>
           </ul>
         </div>
-        <div class="card" style="margin-top:20px;border-top-color:var(--red)">
+        <div class="card work-card">
           <h4>Work with us</h4>
-          <p style="font-size:.95rem">Get help with AI Platforms &amp; Agents from senior engineers.</p>
-          <a class="btn" href="/contact/" style="padding:10px 18px;font-size:.95rem">Book a consultation</a>
+          <p>Get help with AI Platforms &amp; Agents from senior engineers.</p>
+          <a class="btn" href="/contact/">Book a consultation</a>
         </div>
       </aside>
     </div>
@@ -166,7 +166,7 @@ Suggested next step: roll back checkout to v2.40.3 (requires approval).</code></
     <div class="cols">
       <div>
         <img src="/assets/logo.png" alt="Jarvix">
-        <p style="color:var(--navy);font-weight:600;margin-bottom:.4em">Engineering at the intersection of cloud and AI</p>
+        <p class="tagline">Engineering at the intersection of cloud and AI</p>
         <p>Cloud-native platform engineering, DevOps, SRE,<br>observability, AI and MLOps consulting.</p>
       </div>
       <div>
