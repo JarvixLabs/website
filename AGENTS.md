@@ -63,3 +63,21 @@ Waiting on the owner (as of 2026-11-27):
 - Company CIN, for the footer. Indian companies may need to show it on their website; the owner is confirming with their CA.
 - GitHub Pages enablement and GoDaddy DNS.
 - A real Web3Forms test submission on the live site.
+
+## Parked ideas
+
+### Auto-scrolling services row on the home page (tried 4 Dec 2026, discarded by the owner, may return)
+
+Built as a prototype and not shipped. If it comes back, this is what worked:
+
+- **Behaviour the owner asked for:** slow right-to-left auto-scroll; pause while the mouse is over the row; swipe on touch; click-and-drag with the mouse; previous, pause/play and next buttons; start paused when the visitor prefers reduced motion. Only the services section got it. Other sections have 3 or 4 cards that already fit on screen.
+- **Markup:** replace the services `<div class="grid four">` with `<div class="carousel" role="region" aria-roledescription="carousel" aria-label="Services"><div class="track" tabindex="0">...cards...</div></div>`, and put it outside the section's `.wrap` so the row runs edge to edge.
+- **CSS:** `.track { display:flex; gap:24px; overflow-x:auto; scrollbar-width:none; padding:8px var(--edge) 40px; margin-bottom:-24px }`, cards `flex:0 0 280px`, and `--edge` set to the `.wrap` side padding so the first card lines up with the heading. Hide the scrollbar with `::-webkit-scrollbar`.
+- **JS (plain file, no libraries):** clone the cards twice (a set before and a set after, `aria-hidden`, links `tabindex=-1`) and start at `scrollLeft = one set width`. On every scroll event, if `scrollLeft >= 2 sets` subtract one set, if `< 1 set` add one set. That gives a seamless loop. Add the buttons from JS so the page still works without it.
+- **Auto-scroll:** a `requestAnimationFrame` loop at about 40 px per second. Keep the exact position in a variable, because browsers round `scrollLeft` to whole pixels and the row then runs about 50% too fast. Re-read `scrollLeft` only when the user or the loop wrap moved it.
+- **Pausing:** pause on `pointerenter`/`pointerleave` (mouse only), on keyboard focus only (`e.target.matches(':focus-visible')`; a mouse click on the row also focuses it and would pause it forever), while dragging, for 2 seconds after a touch, when the row is off screen (`IntersectionObserver`), and when the visitor pressed pause.
+- **Dragging:** pointer events with `setPointerCapture`; ignore the click that follows a drag of more than 5px so a drag does not open a card link.
+- **Testing:** headless Chrome screenshots cannot show motion. Drive Chrome over the DevTools protocol (`--remote-debugging-port`, Node 22+ has a built-in `WebSocket`) and read `scrollLeft` over time, send mouse events, and emulate `prefers-reduced-motion`.
+- **Local preview gotcha:** `python3 -m http.server` lets browsers cache `style.css`, so a new row can look unstyled. Serve with a `Cache-Control: no-store` header while testing.
+- **Look:** a row boxed inside the page margins cuts cards in half mid-text, which looked broken. Run it edge to edge.
+- **Open question:** on a 16-inch laptop at 100% the first screen shows the hero and only the top half of the cards. A full-height hero was tried and rejected. Decide the first-screen layout before adding the row again.
