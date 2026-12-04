@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Building an AI Knowledge Base on AWS: GitHub, S3, Bedrock and S3 Vectors | Jarvix Blog</title>
+  <meta name="description" content="How to turn engineering documentation into a searchable knowledge base for AI agents: keep docs in GitHub, sync them with GitHub Actions to S3, ingest with Amazon Bedrock Knowledge Bases, store embeddings in S3 Vectors, and choose a vector store.">
+  <link rel="canonical" href="https://jarvix.in/blog/ai-knowledge-base-aws-bedrock/">
+  <meta property="og:title" content="Building an AI Knowledge Base on AWS: GitHub, S3, Bedrock and S3 Vectors | Jarvix Blog">
+  <meta property="og:description" content="How to turn engineering documentation into a searchable knowledge base for AI agents: keep docs in GitHub, sync them with GitHub Actions to S3, ingest with Amazon Bedrock Knowledge Bases, store embeddings in S3 Vectors, and choose a vector store.">
+  <meta property="og:url" content="https://jarvix.in/blog/ai-knowledge-base-aws-bedrock/">
+  <meta property="og:image" content="https://jarvix.in/assets/logo.png">
+  <meta property="og:site_name" content="Jarvix">
+  <meta name="twitter:card" content="summary">
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-12-04">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Building an AI Knowledge Base on AWS: GitHub, S3, Bedrock and S3 Vectors", "description": "How to turn engineering documentation into a searchable knowledge base for AI agents: keep docs in GitHub, sync them with GitHub Actions to S3, ingest with Amazon Bedrock Knowledge Bases, store embeddings in S3 Vectors, and choose a vector store.", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "author": {"@type": "Organization", "name": "Jarvix Engineering", "url": "https://jarvix.in"}, "publisher": {"@type": "Organization", "name": "Jarvix Technology Solutions Private Limited", "logo": {"@type": "ImageObject", "url": "https://jarvix.in/assets/logo.png"}}, "mainEntityOfPage": "https://jarvix.in/blog/ai-knowledge-base-aws-bedrock/", "keywords": "AI Knowledge Base, RAG, Amazon Bedrock, AWS, GitHub Actions"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://jarvix.in/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://jarvix.in/blog/"}, {"@type": "ListItem", "position": 3, "name": "Building an AI Knowledge Base on AWS: GitHub, S3, Bedrock and S3 Vectors", "item": "https://jarvix.in/blog/ai-knowledge-base-aws-bedrock/"}]}</script>
+  <link rel="icon" href="/assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="/"><img src="/assets/logo.png" alt="Jarvix"></a>
+    <input type="checkbox" id="menu-toggle" aria-label="Toggle menu">
+    <label for="menu-toggle" class="menu-btn" aria-hidden="true">&#9776;</label>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/services.html">Services</a>
+      <a href="/about.html">About</a>
+      <a href="/blog/" aria-current="page">Blog</a>
+      <a href="/contact/" class="btn">Contact us</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <nav class="eyebrow" aria-label="Breadcrumb"><a href="/" style="color:inherit;text-decoration:none">Home</a> › <a href="/blog/" style="color:inherit;text-decoration:none">Blog</a> › <a href="/blog/?tag=ai-agents" style="color:inherit;text-decoration:none">AI Agents</a></nav>
+      <h1 style="font-size:clamp(1.9rem,4.2vw,2.8rem);max-width:900px">Building an AI Knowledge Base on AWS: GitHub, S3, Bedrock and S3 Vectors</h1>
+      <p class="meta">By Jarvix Engineering · <time datetime="2026-12-04">4 December 2026</time> · 8 min read</p>
+      <div class="tools"><span class="tools-label">Tools covered</span><span><img src="/assets/logos/github.svg" alt="" width="20" height="20">GitHub</span><span><img src="/assets/logos/githubactions.svg" alt="" width="20" height="20">GitHub Actions</span><span><img src="/assets/logos/slack.svg" alt="" width="20" height="20">Slack</span></div>
+      <div class="tagchips"><span class="tools-label">Topics</span><a href="/blog/?tag=ai-agents">AI Agents</a><a href="/blog/?tag=aws">AWS</a><a href="/blog/?tag=platform-engineering">Platform Engineering</a></div>
+    </div>
+  </section>
+
+  <section style="padding-top:56px">
+    <div class="wrap post-layout">
+      <article class="article">
+<p>Large language models are capable, but they do not know your runbooks, past incidents or platform standards. An <strong>AI knowledge base</strong> connects your own documents to a model so it can answer from your up-to-date information, with references. The technique behind it is Retrieval Augmented Generation (RAG).</p>
+<p>This post describes a practical, fully automated setup on AWS: documents live in <strong>GitHub</strong>, are synced to <strong>Amazon S3</strong>, ingested by <strong>Amazon Bedrock Knowledge Bases</strong> and stored as embeddings in <strong>Amazon S3 Vectors</strong>. It also covers the vector store alternatives and what changes on other clouds.</p>
+
+<h2 id="knowledge-base-vs-vector-database">Knowledge base vs vector database</h2>
+<p>The two terms are often mixed up.</p>
+<ul>
+  <li>A <strong>vector database</strong> stores embeddings (numerical representations of text) and performs similarity search. It is a building block.</li>
+  <li>A <strong>knowledge base</strong>, such as Amazon Bedrock Knowledge Bases, is the end-to-end solution around it: it ingests your documents, chunks and embeds them, manages the vector store and integrates with models for RAG.</li>
+</ul>
+
+<h2 id="how-documents-become-knowledge">How documents become knowledge</h2>
+<p>Ingestion is a five-step process:</p>
+<ol>
+  <li><strong>Documents:</strong> the source of truth, such as Markdown, PDF, DOCX or HTML.</li>
+  <li><strong>Parsing:</strong> extracting clean text from different file types.</li>
+  <li><strong>Chunking:</strong> splitting long documents into smaller, focused pieces. Chunks of a few hundred to around a thousand tokens are a common starting point.</li>
+  <li><strong>Embedding:</strong> converting each chunk into a vector that captures its meaning, so "EKS pod troubleshooting" and "Kubernetes pod issue" end up close together.</li>
+  <li><strong>Vector store:</strong> storing the vectors with metadata (source file, section, tags) for fast similarity search.</li>
+</ol>
+<p>At question time the user's question is embedded the same way, the closest chunks are retrieved, and the model answers using them as context. This keeps answers current and domain specific, and reduces hallucination because the model is working from your text.</p>
+
+<h2 id="the-architecture">The architecture end to end</h2>
+<figure class="diagram"><div class="scroll"><svg viewBox="0 0 760 330" role="img" aria-label="Ingestion: GitHub docs are validated and synced to S3 by GitHub Actions, then Bedrock Knowledge Bases parses, chunks and embeds them into S3 Vectors. Retrieval: a user asks an agent, which retrieves chunks from S3 Vectors and asks a Bedrock model to answer with context." font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" xmlns="http://www.w3.org/2000/svg"><title>Ingestion and retrieval flows of an AI knowledge base on AWS</title><defs><marker id="kb-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0b2a45"/></marker></defs><text x="15" y="22" font-size="12.5" fill="#29abe2" font-weight="700">INGESTION: keeps knowledge up to date</text><rect x="15" y="34" width="130" height="92" rx="8" fill="#f5f9fc" stroke="#cfdbe5" stroke-width="1.5"/><image href="/assets/logos/github.svg" x="68.0" y="42" width="24" height="24" preserveAspectRatio="xMidYMid meet"/><text x="80.0" y="86" font-size="13" fill="#0b2a45" text-anchor="middle" font-weight="700">GitHub</text><text x="80.0" y="102" font-size="11.5" fill="#6b7c8f" text-anchor="middle">docs as source of truth</text><rect x="165" y="34" width="130" height="92" rx="8" fill="#eaf6fc" stroke="#29abe2" stroke-width="1.5"/><image href="/assets/logos/githubactions.svg" x="218.0" y="42" width="24" height="24" preserveAspectRatio="xMidYMid meet"/><text x="230.0" y="86" font-size="13" fill="#0b2a45" text-anchor="middle" font-weight="700">GitHub Actions</text><text x="230.0" y="102" font-size="11.5" fill="#6b7c8f" text-anchor="middle">validate, sync, ingest</text><rect x="315" y="34" width="130" height="92" rx="8" fill="#e9f7ef" stroke="#a7d9bb" stroke-width="1.5"/><text x="380.0" y="78.0" font-size="13" fill="#0b2a45" text-anchor="middle" font-weight="700">Amazon S3</text><text x="380.0" y="94.0" font-size="11.5" fill="#6b7c8f" text-anchor="middle">original documents</text><rect x="465" y="34" width="130" height="92" rx="8" fill="#eaf6fc" stroke="#29abe2" stroke-width="1.5"/><text x="530.0" y="78.0" font-size="13" fill="#0b2a45" text-anchor="middle" font-weight="700">Bedrock KB</text><text x="530.0" y="94.0" font-size="11.5" fill="#6b7c8f" text-anchor="middle">parse, chunk, embed</text><rect x="615" y="34" width="130" height="92" rx="8" fill="#e9f7ef" stroke="#a7d9bb" stroke-width="1.5"/><text x="680.0" y="78.0" font-size="13" fill="#0b2a45" text-anchor="middle" font-weight="700">S3 Vectors</text><text x="680.0" y="94.0" font-size="11.5" fill="#6b7c8f" text-anchor="middle">embeddings + index</text><line x1="147" y1="80" x2="162" y2="80" stroke="#0b2a45" stroke-width="1.8" marker-end="url(#kb-ah)"/><line x1="297" y1="80" x2="312" y2="80" stroke="#0b2a45" stroke-width="1.8" marker-end="url(#kb-ah)"/><line x1="447" y1="80" x2="462" y2="80" stroke="#0b2a45" stroke-width="1.8" marker-end="url(#kb-ah)"/><line x1="597" y1="80" x2="612" y2="80" stroke="#0b2a45" stroke-width="1.8" marker-end="url(#kb-ah)"/><text x="230.0" y="146" font-size="11.5" fill="#c8102e" text-anchor="middle" font-weight="600">AWS OIDC, no stored keys</text><line x1="230.0" y1="128" x2="230.0" y2="134" stroke="#c8102e" stroke-width="1.5"/><text x="15" y="206" font-size="12.5" fill="#29abe2" font-weight="700">RETRIEVAL: answers questions</text><rect x="15" y="218" width="150" height="86" rx="8" fill="#f5f9fc" stroke="#cfdbe5" stroke-width="1.5"/><text x="90.0" y="259.0" font-size="13" fill="#0b2a45" text-anchor="middle" font-weight="700">Engineer</text><text x="90.0" y="275.0" font-size="11.5" fill="#6b7c8f" text-anchor="middle">asks a question</text><rect x="205" y="218" width="150" height="86" rx="8" fill="#eaf6fc" stroke="#29abe2" stroke-width="1.5"/><text x="280.0" y="259.0" font-size="13" fill="#0b2a45" text-anchor="middle" font-weight="700">AI agent / app</text><text x="280.0" y="275.0" font-size="11.5" fill="#6b7c8f" text-anchor="middle">RAG</text><rect x="395" y="218" width="150" height="86" rx="8" fill="#e9f7ef" stroke="#a7d9bb" stroke-width="1.5"/><text x="470.0" y="259.0" font-size="13" fill="#0b2a45" text-anchor="middle" font-weight="700">Retrieve chunks</text><text x="470.0" y="275.0" font-size="11.5" fill="#6b7c8f" text-anchor="middle">similarity search in S3 Vectors</text><rect x="585" y="218" width="160" height="86" rx="8" fill="#f5f9fc" stroke="#cfdbe5" stroke-width="1.5"/><text x="665.0" y="259.0" font-size="13" fill="#0b2a45" text-anchor="middle" font-weight="700">Bedrock model</text><text x="665.0" y="275.0" font-size="11.5" fill="#6b7c8f" text-anchor="middle">answers using the chunks</text><line x1="167" y1="261" x2="201" y2="261" stroke="#0b2a45" stroke-width="1.8" marker-end="url(#kb-ah)"/><line x1="357" y1="261" x2="391" y2="261" stroke="#0b2a45" stroke-width="1.8" marker-end="url(#kb-ah)"/><line x1="547" y1="261" x2="581" y2="261" stroke="#0b2a45" stroke-width="1.8" marker-end="url(#kb-ah)"/><line x1="470" y1="216" x2="690" y2="128" stroke="#1f8a4c" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#kb-ah)"/></svg></div><figcaption>Ingestion keeps the knowledge base current; retrieval uses it to answer questions.</figcaption></figure>
+<p>Each layer has one job:</p>
+<ul>
+  <li><strong>GitHub</strong> is the source of truth: version-controlled documents, pull request review and approval, and a full history of changes.</li>
+  <li><strong>Amazon S3</strong> stores the original documents. Bedrock Knowledge Bases reads from it as a data source. A regular S3 bucket stores files.</li>
+  <li><strong>Amazon S3 Vectors</strong> is a purpose-built vector store for embeddings and similarity search. It is serverless, so there is no cluster to run.</li>
+  <li><strong>Amazon Bedrock Knowledge Bases</strong> performs the parsing, chunking and embedding, and serves retrieval to your agent or application.</li>
+</ul>
+
+<h2 id="github-as-the-source-of-truth">GitHub as the source of truth</h2>
+<p>Treating knowledge like code gives you review, ownership and history for free. A simple repository layout that works well for engineering teams:</p>
+<pre><code>engineering-knowledge-base/
+  incidents/          past incidents, RCAs, postmortems
+  troubleshooting/    step-by-step guides (kubernetes/, networking/, ...)
+  platform/           architecture, CI/CD, observability, standards
+  services/           service info, dependencies, APIs, runbooks
+  workflows/          incident response, release, rollback, DR
+  examples/           reference RCAs, debugging walkthroughs
+  metadata/           document-metadata.yaml
+  .github/workflows/  kb-sync.yml</code></pre>
+<p>Adapt the folders to your services and use cases. What matters is that the structure is simple, relevant and easy to extend, and that every document has an owner.</p>
+
+<h2 id="automating-ingestion">Automating ingestion with GitHub Actions</h2>
+<p>Manual uploads go stale. Instead, let a pipeline keep the knowledge base current whenever documentation changes on the main branch:</p>
+<ol>
+  <li><strong>Push or merge</strong> a documentation change to main.</li>
+  <li><strong>Validate:</strong> check format, size and required metadata (service, type, tags).</li>
+  <li><strong>Sync to S3:</strong> upload only changed files, and delete removed ones.</li>
+  <li><strong>Start ingestion:</strong> trigger a Bedrock Knowledge Base ingestion job.</li>
+  <li><strong>Monitor:</strong> wait for the job to complete or fail.</li>
+  <li><strong>Notify:</strong> post the result and a summary to Slack or Teams.</li>
+</ol>
+<p>A trimmed example of the workflow:</p>
+<pre><code>name: kb-sync
+on:
+  push:
+    branches: [main]
+    paths: ["incidents/**", "troubleshooting/**", "platform/**", "services/**", "workflows/**"]
+permissions:
+  id-token: write   # for AWS OIDC
+  contents: read
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.KB_SYNC_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Sync documents to S3
+        run: aws s3 sync . s3://${{ vars.KB_BUCKET }}/docs/ --delete --exclude ".git/*" --exclude ".github/*"
+      - name: Start ingestion
+        id: ingest
+        run: |
+          ID=$(aws bedrock-agent start-ingestion-job \
+            --knowledge-base-id ${{ vars.KB_ID }} --data-source-id ${{ vars.KB_DATA_SOURCE_ID }} \
+            --query ingestionJob.ingestionJobId --output text)
+          echo "id=$ID" &gt;&gt; "$GITHUB_OUTPUT"
+      - name: Wait for ingestion
+        run: |
+          until S=$(aws bedrock-agent get-ingestion-job \
+              --knowledge-base-id ${{ vars.KB_ID }} --data-source-id ${{ vars.KB_DATA_SOURCE_ID }} \
+              --ingestion-job-id ${{ steps.ingest.outputs.id }} \
+              --query ingestionJob.status --output text) \
+              &amp;&amp; [ "$S" = COMPLETE -o "$S" = FAILED ]; do sleep 15; done
+          [ "$S" = COMPLETE ]</code></pre>
+<p>Two details matter. Use <strong>GitHub OIDC</strong> to assume an IAM role, so no long-lived AWS keys are stored in GitHub. And give that role only the S3 and Bedrock permissions the pipeline needs. Treat the snippet as a starting point: add your validation step and notification, and test it in a non-production knowledge base first.</p>
+
+<h2 id="choosing-a-vector-store">Choosing a vector store</h2>
+<p>S3 Vectors is the simplest option and a good default for general knowledge search, but Bedrock Knowledge Bases supports several vector stores. Choose based on your search needs, scale and operating model.</p>
+<table>
+  <thead><tr><th>Option</th><th>Best for</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td>Amazon S3 Vectors</td><td>Simple, cost-efficient RAG and general knowledge search</td><td>Serverless, native with Bedrock Knowledge Bases, vector search</td></tr>
+    <tr><td>Amazon OpenSearch Serverless</td><td>Complex search, rich queries and analytics</td><td>Hybrid (vector plus keyword) search, advanced filtering, no cluster management</td></tr>
+    <tr><td>Amazon Aurora PostgreSQL (pgvector)</td><td>Teams already on Aurora who need vector search</td><td>Combine vectors with relational data in one database</td></tr>
+    <tr><td>Amazon Neptune Analytics</td><td>Relationship-rich knowledge, such as service dependencies (GraphRAG)</td><td>Graph plus vector capabilities</td></tr>
+    <tr><td>Pinecone</td><td>A fully managed external vector store</td><td>Low operational effort, outside AWS</td></tr>
+  </tbody>
+</table>
+<p>A simple rule of thumb: start with S3 Vectors for simplicity and cost, move to OpenSearch when you need hybrid search and rich filtering, use Aurora if PostgreSQL is already your platform, and consider Neptune when relationships between things matter as much as the text. Check current pricing and feature support for your region before deciding, as these services evolve quickly.</p>
+
+<h2 id="putting-it-to-work">Putting it to work: an example</h2>
+<p>An engineer asks: "The payment service has high latency. Have we seen this before?" An agent backed by this knowledge base can:</p>
+<ul>
+  <li>find similar past incidents and their RCAs,</li>
+  <li>pull the relevant troubleshooting guides,</li>
+  <li>retrieve service dependencies, such as upstream and downstream services, and</li>
+  <li>suggest investigation steps and a possible resolution, with references to the source documents.</li>
+</ul>
+<p>This is the same pattern as the incident analysis agent described in our <a href="/blog/ai-agents-for-incident-analysis/">earlier post</a>, with the knowledge base supplying the "similar past incidents" and runbook context.</p>
+
+<h2 id="production-considerations">Production considerations</h2>
+<table>
+  <thead><tr><th>Area</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr><td>Security</td><td>IAM roles with least privilege, OIDC for pipelines, KMS encryption and access control that respects document sensitivity</td></tr>
+    <tr><td>Document lifecycle</td><td>Handle additions, updates and deletions, and re-ingest documents when they change</td></tr>
+    <tr><td>Observability</td><td>Track ingestion failures, retrieval latency, retrieval quality and usage</td></tr>
+    <tr><td>Quality</td><td>Good chunking, useful metadata and relevant content give less noise in results</td></tr>
+    <tr><td>Governance</td><td>Clear document ownership and a review and approval process (pull requests do this well)</td></tr>
+  </tbody>
+</table>
+<p>The most common reason a knowledge base disappoints is not the technology but the content: outdated, duplicated or ownerless documents produce poor answers. Invest in keeping the source clean.</p>
+
+<h2 id="beyond-aws">Beyond AWS</h2>
+<p>The architecture stays the same on any platform: documents, embeddings, vector search and an agent. Only the services change.</p>
+<ul>
+  <li><strong>Microsoft Azure:</strong> Azure AI Search for vector and hybrid search, with Azure OpenAI and Blob Storage.</li>
+  <li><strong>Google Cloud:</strong> Vertex AI Search or Vector Search, with Gemini and Cloud Storage.</li>
+  <li><strong>Open source (self-managed):</strong> vector databases such as Qdrant, Weaviate or Milvus, or PostgreSQL with pgvector if you already run PostgreSQL.</li>
+</ul>
+<p>For how the knowledge base fits alongside runtime, tool gateway, memory, guardrails and observability, see <a href="/blog/ai-agent-platform-building-blocks/">Building an AI Agent Platform: Nine Building Blocks</a>.</p>
+
+        <div class="callout">
+          <h3 style="margin-top:0">Need help with AI platforms &amp; agents?</h3>
+          <p>Jarvix helps teams design, build and run this in production. See our <a href="/services.html#ai">AI Platforms &amp; Agents</a> services or <a href="/contact/">book a consultation</a>.</p>
+        </div>
+
+        <h3>More from the blog</h3>
+        <ul>
+          <li><a href="/blog/ai-agent-platform-building-blocks/">Building an AI Agent Platform: Nine Building Blocks Across AWS, Azure and Open Source</a></li>
+          <li><a href="/blog/ai-agents-for-incident-analysis/">Using AI Agents for Incident Analysis: Architecture and Guardrails</a></li>
+          <li><a href="/blog/opentelemetry-for-beginners/">OpenTelemetry for Beginners: Metrics, Logs and Traces in One Pipeline</a></li>
+        </ul>
+      </article>
+      <aside class="post-aside">
+        <div class="card">
+          <h4>On this page</h4>
+          <ul class="toc">
+            <li><a href="#knowledge-base-vs-vector-database">Knowledge base vs vector database</a></li>
+            <li><a href="#how-documents-become-knowledge">How documents become knowledge</a></li>
+            <li><a href="#the-architecture">The architecture end to end</a></li>
+            <li><a href="#github-as-the-source-of-truth">GitHub as the source of truth</a></li>
+            <li><a href="#automating-ingestion">Automating ingestion</a></li>
+            <li><a href="#choosing-a-vector-store">Choosing a vector store</a></li>
+            <li><a href="#putting-it-to-work">Putting it to work</a></li>
+            <li><a href="#production-considerations">Production considerations</a></li>
+            <li><a href="#beyond-aws">Beyond AWS</a></li>
+          </ul>
+        </div>
+        <div class="card" style="margin-top:20px;border-top-color:var(--red)">
+          <h4>Work with us</h4>
+          <p style="font-size:.95rem">Get help with AI Platforms &amp; Agents from senior engineers.</p>
+          <a class="btn" href="/contact/" style="padding:10px 18px;font-size:.95rem">Book a consultation</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <img src="/assets/logo.png" alt="Jarvix">
+        <p style="color:var(--navy);font-weight:600;margin-bottom:.4em">Engineering at the intersection of cloud and AI</p>
+        <p>Cloud-native platform engineering, DevOps, SRE,<br>observability, AI and MLOps consulting.</p>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="/services.html">Services</a>
+        <a href="/about.html">About</a>
+        <a href="/blog/">Blog</a>
+        <a href="/contact/">Contact</a>
+        <a href="/privacy/">Privacy policy</a>
+      </div>
+      <div>
+        <h4>Office</h4>
+        <p>Jarvix Technology Solutions Private Limited<br>Pune, Maharashtra,<br>India - 411036</p>
+        <a href="mailto:contact@jarvix.in">contact@jarvix.in</a>
+      </div>
+    </div>
+    <div class="copy">&copy; 2026 Jarvix Technology Solutions Private Limited. All rights reserved.</div>
+  </div>
+</footer>
+</body>
+</html>
