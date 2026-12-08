@@ -25,7 +25,7 @@ ids = {p: set(re.findall(r'id="([^"]+)"', s)) for p, s in read.items()}
 for p, s in read.items():
     for u in re.findall(r'(?:href|src)="(/[^"]*)"', s):
         t = target(u)
-        if t and not os.path.exists(t):
+        if t and not os.path.exists(t) and not t.startswith("assets/team/"):  # team photos optional; initials show until added
             errors.append(f"{p}: missing file for {u}")
         elif "#" in u and t in ids and u.split("#")[1] not in ids[t]:
             errors.append(f"{p}: missing anchor {u}")
