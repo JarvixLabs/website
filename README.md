@@ -8,13 +8,14 @@ Plain HTML + CSS, no build step, hosted on GitHub Pages at <https://jarvix.in>.
 | Path | URL | What |
 |---|---|---|
 | `index.html` | `/` | Home: hero, services overview, how we work, why Jarvix, who we work with |
-| `services.html` | `/services.html` | 8 services, each with an anchor (`#platform`, `#devops`, `#sre`, `#observability`, `#ai`, `#mlops`, `#cloud`, `#maturity`) |
-| `about.html` | `/about.html` | Mission, principles, engagement models |
+| `services/` | `/services/` | 8 services, each with an anchor (`#platform`, `#devops`, `#sre`, `#observability`, `#ai`, `#mlops`, `#cloud`, `#maturity`) |
+| `about/` | `/about/` | Mission, principles, engagement models |
 | `contact/index.html` | `/contact/` | Contact form (Web3Forms), email, office address |
 | `thank-you/index.html` | `/thank-you/` | Shown after a successful form submission (`noindex`) |
 | `privacy/index.html` | `/privacy/` | Privacy policy (DPDP Act 2023) |
 | `blog/index.html` | `/blog/` | Blog listing, newest first |
 | `blog/<slug>/index.html` | `/blog/<slug>/` | One folder per article |
+| `services.html`, `about.html` | | Tiny redirect pages so old `.html` links still reach `/services/` and `/about/` (GitHub Pages cannot send a real redirect). Not in the sitemap and skipped by `check.py` |
 | `404.html` | any missing URL | Branded not-found page (served automatically by GitHub Pages, `noindex`) |
 | `sitemap.xml`, `robots.txt` | | For search engines; list every public page |
 | `check.py` | | Pre-push checks: run `python3 check.py` (identical header/footer, links, anchors, sitemap, blog filter chips) |
@@ -91,6 +92,6 @@ Then enable **Enforce HTTPS** in the Pages settings.
 3. Add a card at the top of `blog/index.html`.
 4. Update "Latest from the blog" on `index.html` to show the three newest posts.
 5. Add the URL to `sitemap.xml` with a `<lastmod>` date.
-6. Add a card's `data-tags` (tag slugs) so the topic filter on `/blog/?tag=...` finds it, and link the post from the matching service's "Related reading" on `services.html`.
+6. Add a card's `data-tags` (tag slugs) so the topic filter on `/blog/?tag=...` finds it, and link the post from the matching service's "Related reading" on `services/index.html`.
 
 Posts are bylined "Jarvix Engineering".

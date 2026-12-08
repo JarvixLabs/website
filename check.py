@@ -2,8 +2,9 @@
 """Pre-push checks: python3 check.py (run from the repo root). Exits 1 on any problem."""
 import glob, os, re, sys
 
-pages = sorted(glob.glob("**/*.html", recursive=True))
-read = {p: open(p).read() for p in pages}
+read = {p: open(p).read() for p in sorted(glob.glob("**/*.html", recursive=True))}
+read = {p: s for p, s in read.items() if 'http-equiv="refresh"' not in s}  # skip redirect stubs
+pages = sorted(read)
 errors = []
 
 def block(s, start, end):

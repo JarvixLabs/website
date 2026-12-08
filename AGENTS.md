@@ -10,8 +10,9 @@ Guidance for AI coding agents working on this repo. See `README.md` for structur
   The machine's default SSH key belongs to a different (work) account, so don't remove that setting.
 - **No AI attribution** in commits, PRs or files (no `Co-Authored-By: Claude`, no "Generated with" lines).
 - **Keep it plain HTML/CSS.** No frameworks, build tools or dependencies. Header and footer are duplicated in every
-  page, so update every HTML file (`index.html`, `services.html`, `about.html`, `contact/`, `thank-you/`, `privacy/`, `blog/` and each post).
+  page, so update every HTML file (`index.html`, `services/`, `about/`, `contact/`, `thank-you/`, `privacy/`, `blog/` and each post).
 - Use root-absolute links and asset paths (`/style.css`, `/contact/`).
+- **Clean URLs:** every page is a folder with an `index.html` (`/services/`, `/about/`, `/contact/`), never `name.html`, so the address bar shows `jarvix.in/services/`. Link to `/services/#anchor`, not `/services.html#anchor`. The root `services.html` and `about.html` are redirect stubs for old links only; don't link to them.
 - Run `python3 check.py` before reporting a change as done; it must print `OK`. Fonts are self-hosted (`assets/fonts/`), so don't add Google Fonts or other third-party requests (the privacy policy says there are none).
 - Before reporting a change as done, serve locally (`python3 -m http.server`) and check the pages load. Screenshot
   with headless Chrome when the layout changes.
@@ -48,7 +49,7 @@ Guidance for AI coding agents working on this repo. See `README.md` for structur
 - Each post has a "Tools covered" row and at least one diagram. Diagrams are inline SVG in site colours (see "Theme" for the dark-mode palette rules) (min-width 620px, scrolling sideways on small screens).
 - Tool logos live in `assets/logos/`. CNCF project logos come from the official github.com/cncf/artwork repo. Other brands come from Simple Icons, coloured with the official brand colour. Use logos only in diagrams and tool rows, not scattered through text. Scan new SVGs for scripts or external links before adding them.
 - Write genuinely useful, specific, practical content: no filler, no invented client stories or statistics, no long dashes.
-- Every post ends with a call-to-action linking to the matching `/services.html#<anchor>` and `/contact/`.
+- Every post ends with a call-to-action linking to the matching `/services/#<anchor>` and `/contact/`.
 
 ## Theme: every page and component must work in light and dark
 
