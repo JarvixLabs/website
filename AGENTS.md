@@ -45,10 +45,24 @@ Guidance for AI coding agents working on this repo. See `README.md` for structur
 
 - Posts live in `blog/<slug>/index.html`; follow "Adding a blog post" in README.md and keep `blog/index.html`, the home page "Latest from the blog" section and `sitemap.xml` in sync.
 - Byline "Jarvix Engineering". The first eight posts were deliberately back-dated (1 Sep to 26 Nov 2026) at the owner's request.
-- Each post has a "Tools covered" row and at least one diagram. Diagrams are inline SVG in site colours (min-width 620px, scrolling sideways on small screens).
+- Each post has a "Tools covered" row and at least one diagram. Diagrams are inline SVG in site colours (see "Theme" for the dark-mode palette rules) (min-width 620px, scrolling sideways on small screens).
 - Tool logos live in `assets/logos/`. CNCF project logos come from the official github.com/cncf/artwork repo. Other brands come from Simple Icons, coloured with the official brand colour. Use logos only in diagrams and tool rows, not scattered through text. Scan new SVGs for scripts or external links before adding them.
 - Write genuinely useful, specific, practical content: no filler, no invented client stories or statistics, no long dashes.
 - Every post ends with a call-to-action linking to the matching `/services.html#<anchor>` and `/contact/`.
+
+## Theme: every page and component must work in light and dark
+
+The site has a light and a dark theme with a sun/moon switch in the header. Anything new (page, section, component, diagram) must look right in **both**, and you must check both before reporting done.
+
+- `/theme.js` sets `data-theme="dark|light"` on `<html>` (default dark, saved in `localStorage` as `jarvix-theme`) and adds the switch button to the header. Every HTML page must load it with `<script src="/theme.js"></script>` in `<head>`; `check.py` fails if one doesn't.
+- Colours come from CSS variables in the "theme: light and dark" block at the end of `style.css` (`--bg`, `--panel`, `--edge`, `--ink`, `--muted`, `--head`, `--link`, `--soft`, `--btn-bg`, `--btn-text`, plus `--hbg`, `--hink`, `--hact`, `--hline` for the header). Use them. Don't hard-code navy text or white backgrounds in new CSS or inline styles; they vanish or glare in the other theme.
+- **No red text, red buttons or red list markers.** Red survives only in the logo's X. Buttons use `--btn-bg` (the same colour for "Contact us" and "Book a consultation"); links and accents use `--link`.
+- **Logo:** `assets/logo.png` has a white background and dark lettering. Dark mode recolours it with a CSS filter (`--logo`, `--blend` on `header img, footer img`). If you ever get a proper transparent or white-text logo, swap it in and drop the filter.
+- **Blog diagrams (the lesson that cost a round of rework):** diagrams are inline SVG with colours hard-coded as `fill="..."` and `stroke="..."` attributes, so they stayed white in dark mode while the page went dark. `style.css` now remaps the palette in dark mode with attribute selectors (`:root[data-theme=dark] .diagram [fill="#0b2a45" i]` and so on). So:
+  - Draw new diagrams using only these colours, and only as `fill`/`stroke` attributes (not `style="..."` or `<style>`, which the remap can't override): navy `#0b2a45`, muted `#6b7c8f`, borders `#cfdbe5` and `#e4eaf0`, white `#fff`/`#ffffff`, soft `#f5f9fc`, cyan tint `#eaf6fc`, cyan `#29abe2`, green `#1f8a4c` with tints `#e9f7ef` and `#a7d9bb`, red `#c8102e` with tints `#fdecef` and `#f0b6c0` (red is allowed inside a diagram to mean "bad").
+  - A new colour needs a matching dark rule at the end of `style.css`, or it will look wrong in dark mode.
+  - Tool logos in `assets/logos/` that are dark (GitHub `#181717`, Slack, Helm) get a CSS filter in dark mode. Check any new dark brand logo and add a rule if it disappears.
+- **How to check:** serve locally, open the page, press the switch, and look at both modes (headless Chrome shows dark by default; to capture light, drive Chrome over the DevTools protocol and set `document.documentElement.dataset.theme='light'`). To catch strays, read computed colours: no reddish `color`/`background`/`border` outside the logo, and no near-white `fill` left in a diagram in dark mode (arrowheads are meant to be light).
 
 ## Contact form
 

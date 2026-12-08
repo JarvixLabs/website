@@ -42,6 +42,7 @@ used = {t for tags in re.findall(r'data-tags="([^"]+)"', blog) for t in tags.spl
 errors += [f"blog filter chip '{c}' matches no post" for c in re.findall(r'data-tag="([^"]+)"', blog) if c and c not in used]
 
 # no third-party font requests (privacy policy promises none)
+errors += [f"{p}: missing <script src=\"/theme.js\">" for p, s in read.items() if "/theme.js" not in s]
 errors += [f"{p}: loads Google Fonts" for p, s in read.items() if "fonts.googleapis.com" in s]
 
 print("\n".join(errors) if errors else f"OK: {len(pages)} pages checked")

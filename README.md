@@ -55,6 +55,10 @@ Notes:
 - To check the site on a phone, start the server with `python3 -m http.server 8000 --bind 0.0.0.0`, then open `http://<your-computer's-LAN-IP>:8000/` on a phone on the same Wi-Fi (on macOS, `ipconfig getifaddr en0` prints the IP).
 - Submitting the contact form locally sends a real enquiry to `contact@jarvix.in`. The redirect to `/thank-you/` works locally too.
 
+## Theme
+
+The site has a light and a dark theme. `theme.js` sets `data-theme` on `<html>` (default dark, remembered in the browser) and adds the sun/moon button to the header; colours are CSS variables at the end of `style.css`. New pages and components must be checked in both modes. Blog diagrams are inline SVG whose colours are remapped in dark mode, so draw them with the site palette as `fill`/`stroke` attributes. Details and the full palette list are in `AGENTS.md` ("Theme").
+
 ## Contact form
 
 The form posts to [Web3Forms](https://web3forms.com) using the public access key in `contact/index.html`.
