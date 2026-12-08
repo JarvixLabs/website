@@ -27,12 +27,14 @@ Guidance for AI coding agents working on this repo. See `README.md` for structur
 - **Canonical service names.** Use these exact names everywhere: cards, headings, footer, meta descriptions, contact list.
   1. Platform Engineering
   2. DevOps & CI/CD
-  3. Site Reliability Engineering (SRE)
-  4. Observability
-  5. AI Platforms & Agents (includes agentic AI for incident analysis)
-  6. MLOps
-  7. Cloud Migration & Optimisation (multi-cloud, hybrid, on-prem to cloud, FinOps)
-  8. Engineering Maturity Assessment (Jarvix's own five-level scale where level 5 is engineering with AI; levels are numbered, not named. Never call it a CMMI appraisal: CMMI is an ISACA trademark and formal appraisals need authorised appraisers. Do not reuse Caizin's level names, domain names or AI-lens names.)
+  3. Cloud Migration & Optimisation (multi-cloud, hybrid, on-prem to cloud, FinOps)
+  4. Site Reliability Engineering (SRE)
+  5. Observability
+  6. DevSecOps & Cloud Security (secure pipelines, secrets, identity and access, cluster and cloud hardening, policy as code; name no compliance standards or certifications)
+  7. AI Platforms & Agents (includes agentic AI for incident analysis)
+  8. MLOps
+  9. Engineering Maturity Assessment (Jarvix's own five-level scale where level 5 is engineering with AI; levels are numbered, not named. Never call it a CMMI appraisal: CMMI is an ISACA trademark and formal appraisals need authorised appraisers. Do not reuse Caizin's level names, domain names or AI-lens names.)
+  The services are shown in three groups, in this order: **Build & deliver** (1 to 3), **Run & secure** (4 to 6), **AI & advisory** (7 to 9). On the home page each group is a column of three compact cards; on `/services/` the same groups sit under a jump menu. To add a tenth or later service, put it in the group it fits (each group can hold four cards before it gets crowded), give it an anchor, and update the home cards, the Services page and its jump menu, the numbering, the meta descriptions and JSON-LD `knowsAbout`, the contact "We can help with" list, this list and the README. Don't add a service the owner hasn't confirmed they deliver.
 - **No invented proof.** No fake case studies, client logos, testimonials, metrics, certifications or partner badges.
   Add them only when the owner supplies real ones.
 - Avoid claims that can't be backed up yet: 24x7 on-call, named compliance standards, "before customers notice".

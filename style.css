@@ -269,3 +269,16 @@ form input,form textarea{background:var(--panel);color:var(--head);border-color:
 :root[data-theme=dark] .diagram [stroke="#f0b6c0" i]{stroke:#7a2a3a}
 :root[data-theme=dark] .diagram image[href$="github.svg"],:root[data-theme=dark] .tools img[src$="github.svg"]{filter:invert(1)}
 :root[data-theme=dark] .diagram image[href$="slack.svg"],:root[data-theme=dark] .tools img[src$="slack.svg"],:root[data-theme=dark] .diagram image[href$="helm.svg"],:root[data-theme=dark] .tools img[src$="helm.svg"]{filter:brightness(2.4)}
+
+/* services grouped into three headings (home page and services page) */
+.svc-jump{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;padding:40px 0 8px}
+.svc-jump div{display:flex;flex-direction:column;gap:8px}
+.svc-jump strong{color:var(--head);font-size:1.05rem;padding-bottom:8px;margin-bottom:4px;border-bottom:2px solid var(--link)}
+.svc-jump a{color:var(--link);font-weight:600;text-decoration:none}
+.svc-jump a:hover{text-decoration:underline}
+.group-label{margin:48px 0 0;padding-top:24px;border-top:1px solid var(--edge);color:var(--head);font-weight:700;font-size:1.3rem}
+.svc-jump + .group-label{border-top:0;margin-top:24px}
+@media (max-width:800px){.svc-jump{grid-template-columns:1fr;gap:24px}}
+.svc-flat{grid-template-columns:repeat(3,1fr)}
+.svc-tag{display:block;font-size:.82rem;font-weight:600;color:var(--link);margin-bottom:10px}
+@media (max-width:900px){.svc-flat{grid-template-columns:1fr}}
