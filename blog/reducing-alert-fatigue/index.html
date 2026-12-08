@@ -101,10 +101,10 @@
 <p>Service level objectives (SLOs) give you a principled way to decide what is worth a page. Define what "good" looks like, for example "99.9% of requests succeed in under 300 ms over 30 days", then alert on how fast you are using up your <strong>error budget</strong>.</p>
 <p>Multi-window, multi-burn-rate alerts, popularised by the Google SRE Workbook, work well:</p>
 <ul>
-  <li><strong>Fast burn:</strong> page if you are consuming budget about 14 times faster than sustainable over both the last hour and the last 5 minutes. That is a serious, ongoing problem.</li>
-  <li><strong>Slow burn:</strong> open a ticket if you are consuming budget about 3 times faster than sustainable over the last day and the last 2 hours or so. That needs fixing, but not at 3 a.m.</li>
+  <li><strong>Fast burn:</strong> page if you are consuming budget about 14.4 times faster than sustainable over both the last hour and the last 5 minutes (the Workbook also suggests about 6 times over 6 hours and 30 minutes). That is a serious, ongoing problem.</li>
+  <li><strong>Slow burn:</strong> open a ticket if you are consuming budget at about the sustainable rate or faster over both the last 3 days and the last 6 hours. That needs fixing, but not at 3 a.m.</li>
 </ul>
-<p>Burn-rate alerts ignore short blips and catch real degradation, which removes a large share of noise on their own.</p>
+<p>Burn-rate alerts ignore short blips and catch real degradation, which removes much of the noise by itself.</p>
 
 <h2 id="step-4-tune-what-remains">Step 4: Tune what remains</h2>
 <ul>
@@ -136,7 +136,7 @@
 <p>Alerting decays over time unless it is maintained. Build these habits:</p>
 <ul>
   <li><strong>Weekly on-call review:</strong> go through every page from the past week. Was it actionable? Should it be tuned, automated or deleted?</li>
-  <li><strong>Track pages per shift</strong> as a team health metric. A common target is no more than two incidents per on-call shift.</li>
+  <li><strong>Track pages per shift</strong> as a team health metric. Google's SRE book suggests aiming for no more than two incidents per 12-hour on-call shift.</li>
   <li><strong>Fix or delete repeat offenders</strong> instead of living with them.</li>
   <li><strong>Automate known fixes</strong> where it is safe, so humans only handle the novel problems.</li>
 </ul>
@@ -188,7 +188,7 @@
       <div>
         <img src="/assets/logo.png" alt="Jarvix">
         <p class="tagline">Engineering at the intersection of cloud and AI</p>
-        <p>Cloud-native platform engineering, DevOps, SRE,<br>observability, AI and MLOps consulting.</p>
+        <p>Cloud-native platform engineering, DevOps, SRE,<br>observability, security, AI and MLOps consulting.</p>
       </div>
       <div>
         <h4>Company</h4>

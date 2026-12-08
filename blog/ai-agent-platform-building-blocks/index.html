@@ -79,9 +79,9 @@
 <h2 id="tool-and-mcp-gateway">3. Tool / MCP gateway</h2>
 <p>Agents are only useful when they can act on real systems: internal APIs, databases, cloud services, ticketing tools. A gateway gives them one governed entry point. It exposes tools through MCP (Model Context Protocol) or APIs, routes requests, authenticates and authorises callers, enforces policy, logs usage and keeps a catalogue of available tools.</p>
 <ul>
-  <li><strong>AWS:</strong> Bedrock actions with AgentCore integration, API Gateway or ALB in front of services, IAM for authentication and private VPC connectivity.</li>
+  <li><strong>AWS:</strong> Amazon Bedrock AgentCore Gateway, which turns APIs and Lambda functions into MCP-compatible tools, with API Gateway or ALB in front of your own services, IAM for authentication and private VPC connectivity.</li>
   <li><strong>Azure:</strong> Foundry tool connections, tools exposed through API Management, Microsoft Entra ID, and network and policy controls.</li>
-  <li><strong>Open source:</strong> MCP servers with a custom or existing gateway component, self-hosted on Kubernetes and used from LangGraph, Dapr Agents and others.</li>
+  <li><strong>Open source:</strong> MCP servers behind a gateway you run yourself, self-hosted on Kubernetes and used from LangGraph, Dapr Agents and others.</li>
 </ul>
 <p>Use a gateway as soon as you have more than one agent or more than a handful of tools. It is where you answer the question "what is this agent allowed to touch?"</p>
 
@@ -98,7 +98,7 @@
 <p>Memory lets an agent retain and retrieve useful information from earlier interactions, without sending the entire conversation to the model every time. It covers <strong>short-term memory</strong> (the current session) and <strong>long-term memory</strong> (facts, summaries and preferences across sessions), and supports continuity, personalisation and long-running tasks.</p>
 <ul>
   <li><strong>AWS:</strong> Amazon Bedrock AgentCore Memory.</li>
-  <li><strong>Azure:</strong> Microsoft Foundry Agent Service memory. At the time the infographic was drawn this was in public preview, so verify availability in your target environment.</li>
+  <li><strong>Azure:</strong> Microsoft Foundry Agent Service memory. This was in public preview when this post was written, so verify availability in your target environment.</li>
   <li><strong>Open source:</strong> Mem0, an open-source memory layer that can be self-hosted.</li>
 </ul>
 <p>Decide early what an agent may remember, for how long, and who can see it. Long-term memory is stored data, so it needs the same retention and access rules as any other.</p>
@@ -116,7 +116,7 @@
 <p>This block controls who an agent is, what it can do and how it stays inside safety boundaries. The core concepts are identity, authentication, authorisation, policy enforcement, guardrails on inputs and outputs, and an audit trail of what was allowed or denied and why.</p>
 <ul>
   <li><strong>AWS:</strong> IAM for permissions, AgentCore Identity and Policy for agent identity and allowed actions, and Bedrock Guardrails for content and safety controls.</li>
-  <li><strong>Azure:</strong> Microsoft Entra ID for identity and access, Foundry guardrails and evaluations for model safety, and Azure Policy for organisational rules.</li>
+  <li><strong>Azure:</strong> Microsoft Entra ID for identity and access, Foundry guardrails and evaluations for model safety, and Azure Policy to govern how the Azure resources behind agents are configured.</li>
   <li><strong>Open source:</strong> Keycloak with OAuth 2.0 / OIDC for identity, Open Policy Agent (OPA) for policy as code, and NVIDIA NeMo Guardrails for conversational and LLM safety rails.</li>
 </ul>
 <p>A typical flow: the agent requests a tool call, its identity is verified, policy decides whether the call is allowed, guardrails check inputs and outputs, and only then does the tool run, with the outcome logged. Apply least privilege from the start, and treat anything an agent reads from tools or documents as untrusted input.</p>
@@ -145,7 +145,7 @@
   <tbody>
     <tr><td>Agent runtime</td><td>Amazon Bedrock AgentCore Runtime</td><td>Microsoft Foundry Agent Service</td><td>kagent on Kubernetes</td></tr>
     <tr><td>Agent framework</td><td>Strands Agents</td><td>Microsoft Agent Framework</td><td>LangGraph, Dapr Agents</td></tr>
-    <tr><td>Tool / MCP gateway</td><td>Bedrock actions, API Gateway, IAM</td><td>Foundry tool connections, API Management, Entra ID</td><td>MCP servers plus a gateway you run</td></tr>
+    <tr><td>Tool / MCP gateway</td><td>AgentCore Gateway, API Gateway, IAM</td><td>Foundry tool connections, API Management, Entra ID</td><td>MCP servers plus a gateway you run</td></tr>
     <tr><td>Agent registry</td><td>AgentCore Registry</td><td>Foundry Agent Registry</td><td>aregistry.ai</td></tr>
     <tr><td>Memory</td><td>AgentCore Memory</td><td>Foundry Agent Service memory</td><td>Mem0</td></tr>
     <tr><td>Knowledge base / RAG</td><td>Bedrock Knowledge Bases</td><td>Azure AI Search, Foundry IQ</td><td>Milvus, LlamaIndex</td></tr>
@@ -211,7 +211,7 @@
       <div>
         <img src="/assets/logo.png" alt="Jarvix">
         <p class="tagline">Engineering at the intersection of cloud and AI</p>
-        <p>Cloud-native platform engineering, DevOps, SRE,<br>observability, AI and MLOps consulting.</p>
+        <p>Cloud-native platform engineering, DevOps, SRE,<br>observability, security, AI and MLOps consulting.</p>
       </div>
       <div>
         <h4>Company</h4>

@@ -43,7 +43,7 @@
       <nav class="eyebrow" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/blog/">Blog</a> › <a href="/blog/?tag=terraform">Terraform</a></nav>
       <h1 class="post-title">Terraform Module Structure for Multi-Environment Setups</h1>
       <p class="meta">By Jarvix Engineering · <time datetime="2026-09-15">15 September 2026</time> · 5 min read</p>
-      <div class="tools"><span class="tools-label">Tools covered</span><span><img src="/assets/logos/terraform.svg" alt="" width="20" height="20">Terraform</span><span><img src="/assets/logos/githubactions.svg" alt="" width="20" height="20">GitHub Actions</span></div>
+      <div class="tools"><span class="tools-label">Tools covered</span><span><img src="/assets/logos/terraform.svg" alt="" width="20" height="20">Terraform</span></div>
       <div class="tagchips"><span class="tools-label">Topics</span><a href="/blog/?tag=terraform">Terraform</a><a href="/blog/?tag=infrastructure-as-code">Infrastructure as Code</a><a href="/blog/?tag=devops">DevOps</a></div>
     </div>
   </section>
@@ -83,7 +83,7 @@
 └── live/
     ├── dev/
     │   ├── network/
-    │   │   ├── main.tf        # calls ../../../modules/network
+    │   │   ├── main.tf        # calls the network module (pinned to a version in real setups, see Versioning modules)
     │   │   ├── backend.tf
     │   │   └── terraform.tfvars
     │   ├── eks/
@@ -104,13 +104,9 @@
   type        = string
   default     = "db.t4g.medium"
   description = "RDS instance class."
-}
-
-variable "environment" {
-  type = string
   validation {
-    condition     = contains(["dev", "staging", "prod"], var.environment)
-    error_message = "environment must be dev, staging or prod."
+    condition     = can(regex("^db\\.", var.instance_class))
+    error_message = "instance_class must be an RDS class such as db.t4g.medium."
   }
 }</code></pre>
 
@@ -119,11 +115,11 @@ variable "environment" {
 
 <h3>4. Pin provider and Terraform versions</h3>
 <pre><code>terraform {
-  required_version = "&gt;= 1.6"
+  required_version = "&gt;= 1.10"
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "~&gt; 5.0"
+      version = "~&gt; 6.0"
     }
   }
 }</code></pre>
@@ -134,7 +130,7 @@ variable "environment" {
 <h2 id="state-separate-it-deliberately">State: separate it deliberately</h2>
 <ul>
   <li><strong>One state file per environment and component.</strong> Never share state between dev and prod.</li>
-  <li><strong>Remote backend with locking</strong>, for example S3 with DynamoDB locking (or S3 native locking), Azure Storage or GCS.</li>
+  <li><strong>Remote backend with locking</strong>, for example S3 with native locking (<code>use_lockfile</code>, Terraform 1.10 or later; the older DynamoDB table method is deprecated), Azure Storage or GCS.</li>
   <li><strong>Separate accounts or subscriptions per environment</strong> where possible. It's the strongest guardrail you can have.</li>
   <li>Share values between stacks through outputs and <code>terraform_remote_state</code> or data sources, not by hard-coding IDs.</li>
 </ul>
@@ -220,7 +216,7 @@ variable "environment" {
       <div>
         <img src="/assets/logo.png" alt="Jarvix">
         <p class="tagline">Engineering at the intersection of cloud and AI</p>
-        <p>Cloud-native platform engineering, DevOps, SRE,<br>observability, AI and MLOps consulting.</p>
+        <p>Cloud-native platform engineering, DevOps, SRE,<br>observability, security, AI and MLOps consulting.</p>
       </div>
       <div>
         <h4>Company</h4>
