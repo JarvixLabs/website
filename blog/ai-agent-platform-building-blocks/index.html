@@ -63,14 +63,14 @@
 <ul>
   <li><strong>AWS:</strong> Amazon Bedrock AgentCore Runtime, a managed runtime with built-in identity, observability and scaling.</li>
   <li><strong>Azure:</strong> Microsoft Foundry Agent Service, managed agent hosting integrated with Azure AI and Microsoft's enterprise controls.</li>
-  <li><strong>Open source:</strong> kagent, a Kubernetes-native runtime with declarative agent management that works with frameworks such as LangGraph and Dapr Agents.</li>
+  <li><strong>Open source:</strong> kagent, a Kubernetes-native runtime with declarative agent management that works with frameworks such as Google ADK, LangGraph and CrewAI.</li>
 </ul>
 <p><strong>Choose a managed runtime</strong> when you want to run agents as a service without operating the infrastructure. <strong>Choose Kubernetes</strong> when you already run a platform there and need control over where and how agents execute.</p>
 
 <h2 id="agent-frameworks">2. Agent frameworks</h2>
 <p>A framework defines how an agent reasons, plans, uses tools, keeps state and collaborates with other agents. The framework is the brain and workflow of the agent. The runtime is where it lives.</p>
 <ul>
-  <li><strong>AWS:</strong> Strands Agents, a Python SDK with deep Bedrock integration that supports tool use and multi-agent patterns.</li>
+  <li><strong>AWS:</strong> Strands Agents, a Python and TypeScript SDK with deep Bedrock integration that supports tool use and multi-agent patterns.</li>
   <li><strong>Azure:</strong> Microsoft Agent Framework, which integrates with Azure AI and Foundry and supports multi-agent flows.</li>
   <li><strong>Open source:</strong> LangGraph or Dapr Agents, flexible and modular, well suited to complex workflows and self-hosting.</li>
 </ul>
@@ -88,9 +88,9 @@
 <h2 id="agent-registry">4. Agent registry</h2>
 <p>A registry is a catalogue of agent assets and their metadata, so teams can discover what exists, understand capabilities, see versions and reuse instead of rebuilding. Useful metadata includes name and description, capabilities, input and output interfaces, version and lifecycle status, owner, required permissions, dependencies and tags.</p>
 <ul>
-  <li><strong>AWS:</strong> Amazon Bedrock AgentCore Registry.</li>
-  <li><strong>Azure:</strong> Microsoft Foundry Agent Registry.</li>
-  <li><strong>Open source:</strong> aregistry.ai, flexible and community driven.</li>
+  <li><strong>AWS:</strong> AWS Agent Registry.</li>
+  <li><strong>Azure:</strong> Microsoft Agent 365 as the agent registry, with Microsoft Entra Agent ID for agent identity.</li>
+  <li><strong>Open source:</strong> agentregistry, an open-source project that is flexible and community driven.</li>
 </ul>
 <p>The registry tells teams which agents exist and what they do. It does not run agents (that is the runtime) or govern tool access (that is the gateway). Keeping those concerns separate keeps each block simple.</p>
 
@@ -144,9 +144,9 @@
   <thead><tr><th>Building block</th><th>AWS</th><th>Azure</th><th>Open source</th></tr></thead>
   <tbody>
     <tr><td>Agent runtime</td><td>Amazon Bedrock AgentCore Runtime</td><td>Microsoft Foundry Agent Service</td><td>kagent on Kubernetes</td></tr>
-    <tr><td>Agent framework</td><td>Strands Agents</td><td>Microsoft Agent Framework</td><td>LangGraph, Dapr Agents</td></tr>
+    <tr><td>Agent framework</td><td>Strands Agents</td><td>Microsoft Agent Framework</td><td>LangGraph, CrewAI, Google ADK</td></tr>
     <tr><td>Tool / MCP gateway</td><td>AgentCore Gateway, API Gateway, IAM</td><td>Foundry tool connections, API Management, Entra ID</td><td>MCP servers plus a gateway you run</td></tr>
-    <tr><td>Agent registry</td><td>AgentCore Registry</td><td>Foundry Agent Registry</td><td>aregistry.ai</td></tr>
+    <tr><td>Agent registry</td><td>AWS Agent Registry</td><td>Microsoft Agent 365</td><td>agentregistry</td></tr>
     <tr><td>Memory</td><td>AgentCore Memory</td><td>Foundry Agent Service memory</td><td>Mem0</td></tr>
     <tr><td>Knowledge base / RAG</td><td>Bedrock Knowledge Bases</td><td>Azure AI Search, Foundry IQ</td><td>Milvus, LlamaIndex</td></tr>
     <tr><td>Identity, policy, guardrails</td><td>IAM, AgentCore Identity and Policy, Bedrock Guardrails</td><td>Entra ID, Foundry guardrails, Azure Policy</td><td>Keycloak, OAuth 2.0/OIDC, OPA, NeMo Guardrails</td></tr>

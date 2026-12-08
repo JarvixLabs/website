@@ -118,8 +118,8 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: aws-actions/configure-aws-credentials@v4
+      - uses: actions/checkout@v6
+      - uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: ${{ vars.KB_SYNC_ROLE_ARN }}
           aws-region: ${{ vars.AWS_REGION }}
@@ -155,7 +155,7 @@ jobs:
     <tr><td>Pinecone</td><td>A fully managed external vector store</td><td>Low operational effort, outside AWS</td></tr>
   </tbody>
 </table>
-<p>A simple rule of thumb: start with S3 Vectors for simplicity and cost, move to OpenSearch when you need hybrid search and rich filtering, use Aurora if PostgreSQL is already your platform, and consider Neptune when relationships between things matter as much as the text. Check current pricing and feature support for your region before deciding, as these services evolve quickly.</p>
+<p>A simple rule of thumb: start with S3 Vectors for simplicity and cost, move to OpenSearch when you need hybrid search and rich filtering, use Aurora if PostgreSQL is already your platform, and consider Neptune when relationships between things matter as much as the text. Check current pricing and feature support for your region before deciding, as these services evolve quickly. For S3 Vectors in particular, confirm that your region supports it with Bedrock Knowledge Bases, and check the current metadata limits for your index type, because the chunk text itself counts towards non-filterable metadata.</p>
 
 <h2 id="putting-it-to-work">Putting it to work: an example</h2>
 <p>An engineer asks: "The payment service has high latency. Have we seen this before?" An agent backed by this knowledge base can:</p>
@@ -183,8 +183,8 @@ jobs:
 <h2 id="beyond-aws">Beyond AWS</h2>
 <p>The architecture stays the same on any platform: documents, embeddings, vector search and an agent. Only the services change.</p>
 <ul>
-  <li><strong>Microsoft Azure:</strong> Azure AI Search for vector and hybrid search, with Azure OpenAI and Blob Storage.</li>
-  <li><strong>Google Cloud:</strong> Vertex AI Search or Vector Search, with Gemini and Cloud Storage.</li>
+  <li><strong>Microsoft Azure:</strong> Azure AI Search for vector and hybrid search, with Azure OpenAI in Microsoft Foundry Models and Blob Storage.</li>
+  <li><strong>Google Cloud:</strong> Agent Search (formerly Vertex AI Search) or Vector Search, with Gemini and Cloud Storage.</li>
   <li><strong>Open source (self-managed):</strong> vector databases such as Qdrant, Weaviate or Milvus, or PostgreSQL with pgvector if you already run PostgreSQL.</li>
 </ul>
 <p>For how the knowledge base fits alongside runtime, tool gateway, memory, guardrails and observability, see <a href="/blog/ai-agent-platform-building-blocks/">Building an AI Agent Platform: Nine Building Blocks</a>.</p>
