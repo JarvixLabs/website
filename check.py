@@ -4,6 +4,7 @@ import glob, os, re, sys
 
 read = {p: open(p).read() for p in sorted(glob.glob("**/*.html", recursive=True))}
 read = {p: s for p, s in read.items() if 'http-equiv="refresh"' not in s}  # skip redirect stubs
+read = {p: s for p, s in read.items() if not re.match(r"google[0-9a-f]+\.html$", p)}  # skip Search Console verification file
 pages = sorted(read)
 errors = []
 
