@@ -53,6 +53,19 @@ Guidance for AI coding agents working on this repo. See `README.md` for structur
 - Write genuinely useful, specific, practical content: no filler, no invented client stories or statistics, no long dashes.
 - Every post ends with a call-to-action linking to the matching `/services/#<anchor>` and `/contact/`.
 
+## SEO and discoverability
+
+Titles, descriptions and structured data were reviewed on 9 Dec 2026. Keep to these rules when adding or editing any page.
+
+- **Title tag:** 60 characters or fewer, keyword first, ending ` | Jarvix`. `<title>` and `og:title` must match. Blog posts use a shortened title (the H1 can stay long). Home: "Jarvix | Cloud-Native Engineering and AI Consultancy".
+- **Meta description:** 160 characters or fewer, plain and factual, set in `description` and `og:description` together. No location, no unbacked claims, canonical service names only.
+- **Structured data (JSON-LD, one `<script type="application/ld+json">` before the favicon link):** Home `ProfessionalService`; Services a `Service` per service; About `AboutPage` plus a `Person` for each founder (`sameAs` only where the person has a public profile on the page); Contact `ContactPage`; Blog index `Blog`; each post `BlogPosting`, `BreadcrumbList` and `Organization`. Keep it valid JSON, and keep it in step with what the page says. When a service is added or renamed, update the Services `Service` list and the home `knowsAbout`/description too.
+- **`sitemap.xml`:** every public page, with `<lastmod>` on blog pages. `robots.txt` allows all and points to the sitemap.
+- **`llms.txt`** (site root, plain Markdown for AI tools): company summary, main pages, the nine services with anchors, and every blog post with one line. Update it whenever a service or post is added or renamed. No claims beyond the site.
+- **Verification files stay in the repo root permanently:** `googleea39a26b117cda4b.html` (Google Search Console) and `BingSiteAuth.xml` (Bing Webmaster Tools). Never delete or rename them. `check.py` skips the Google file.
+- **Search Console and Bing:** both are verified. Submit `sitemap.xml` in each; "Couldn't fetch" right after a first submission is normal and clears within days.
+- **Still to do for search:** blog posts on the maturity assessment and on DevSecOps, so those two services have supporting content; a post about every fortnight; a per-post `og:image`; the owner's off-site work (Google Business Profile, LinkedIn company page, directory listings), which no file can replace.
+
 ## Theme: every page and component must work in light and dark
 
 The site has a light and a dark theme with a sun/moon switch in the header. Anything new (page, section, component, diagram) must look right in **both**, and you must check both before reporting done.
@@ -65,7 +78,14 @@ The site has a light and a dark theme with a sun/moon switch in the header. Anyt
   - Draw new diagrams using only these colours, and only as `fill`/`stroke` attributes (not `style="..."` or `<style>`, which the remap can't override): navy `#0b2a45`, muted `#6b7c8f`, borders `#cfdbe5` and `#e4eaf0`, white `#fff`/`#ffffff`, soft `#f5f9fc`, cyan tint `#eaf6fc`, cyan `#29abe2`, green `#1f8a4c` with tints `#e9f7ef` and `#a7d9bb`, red `#c8102e` with tints `#fdecef` and `#f0b6c0` (red is allowed inside a diagram to mean "bad").
   - A new colour needs a matching dark rule at the end of `style.css`, or it will look wrong in dark mode.
   - Tool logos in `assets/logos/` that are dark (GitHub `#181717`, Slack, Helm) get a CSS filter in dark mode. Check any new dark brand logo and add a rule if it disappears.
+- **Mobile (the lesson from 9 Dec 2026):** test every page at phone width in both themes, and with the hamburger menu open. The mobile menu panel, the hamburger icon and the `/services/` jump menu were all stuck on light colours in dark mode because a bare `nav` rule leaked onto every `<nav>`. So: scope menu rules to `header nav`, use theme variables (`--hbg`, `--hink`) for the panel and icon, and never hard-code `#fff` or navy. The theme switch also closes the menu (`theme.js`). `color-scheme` is set per theme so browser controls follow it. Scan computed colours on all pages in both themes and with the menu open, not only the home page.
 - **How to check:** serve locally, open the page, press the switch, and look at both modes (headless Chrome shows dark by default; to capture light, drive Chrome over the DevTools protocol and set `document.documentElement.dataset.theme='light'`). To catch strays, read computed colours: no reddish `color`/`background`/`border` outside the logo, and no near-white `fill` left in a diagram in dark mode (arrowheads are meant to be light).
+
+## About page and team photos
+
+- Leadership cards: Kushal Gangan, Founder and CEO (LinkedIn logo link beside the name); Hardik Boob, Co-founder and COO (no link, at the owner's request). No bios, only name and title. Don't invent duties or history for either person.
+- Photos live in `assets/team/Kushal.jpg` and `assets/team/Hardik.jpg` (exact capitals, GitHub Pages is case-sensitive), square and about 400 px. If a file is missing the card shows initials; `check.py` allows missing files under `assets/team/`.
+- The LinkedIn mark is `assets/logos/linkedin.svg` (Simple Icons, brand blue `#0A66C2`).
 
 ## Contact form
 
@@ -75,11 +95,10 @@ field from the JSON body, because sending it makes the API answer with a redirec
 
 ## Open items
 
-Waiting on the owner (as of 2026-11-27):
+Waiting on the owner (as of 2026-12-09):
 
-- Founder name and LinkedIn URL, for the About page and the contact button.
+- Hardik Boob's LinkedIn is deliberately not shown on the About page; add it only if the owner asks.
 - Company CIN, for the footer. Indian companies may need to show it on their website; the owner is confirming with their CA.
-- GitHub Pages enablement and GoDaddy DNS.
 - A real Web3Forms test submission on the live site.
 
 ## Parked ideas
