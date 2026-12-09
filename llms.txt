@@ -1,0 +1,42 @@
+# Jarvix
+
+> Jarvix is a cloud-native engineering consultancy. We help teams build the platforms, pipelines, reliability practices and AI systems that let their engineers focus on the product. Tagline: Engineering at the intersection of cloud and AI. Legal entity: Jarvix Technology Solutions Private Limited. Contact: contact@jarvix.in. We reply within 1 business day.
+
+## Main pages
+
+- [Home](https://jarvix.in/): Overview of Jarvix and its services.
+- [Services](https://jarvix.in/services/): The nine services in three groups, with what each includes.
+- [About](https://jarvix.in/about/): Mission, principles, engagement models and leadership (Kushal Gangan, Founder and CEO; Hardik Boob, Co-founder and COO).
+- [Contact](https://jarvix.in/contact/): Book a consultation.
+- [Blog](https://jarvix.in/blog/): Practical engineering guides from Jarvix Engineering.
+- [Privacy policy](https://jarvix.in/privacy/): How the site handles data.
+
+## Services
+
+Build & deliver
+- [Platform Engineering](https://jarvix.in/services/#platform): Internal developer platforms, golden paths and self-service.
+- [DevOps & CI/CD](https://jarvix.in/services/#devops): Build, test and release pipelines and release strategies.
+- [Cloud Migration & Optimisation](https://jarvix.in/services/#cloud): Multi-cloud, hybrid and on-prem to cloud moves, plus FinOps.
+
+Run & secure
+- [Site Reliability Engineering (SRE)](https://jarvix.in/services/#sre): Service level objectives, incident response and reliability practices.
+- [Observability](https://jarvix.in/services/#observability): Metrics, logs, traces and alerting.
+- [DevSecOps & Cloud Security](https://jarvix.in/services/#security): Secure pipelines, secrets, identity and access, cluster and cloud hardening, policy as code.
+
+AI & advisory
+- [AI Platforms & Agents](https://jarvix.in/services/#ai): Platforms for AI agents, including agentic AI for incident analysis.
+- [MLOps](https://jarvix.in/services/#mlops): Pipelines and serving for machine learning models.
+- [Engineering Maturity Assessment](https://jarvix.in/services/#maturity): Jarvix's own five-level scale, where level 5 is engineering with AI.
+
+## Blog posts
+
+- [Platform Engineering vs DevOps](https://jarvix.in/blog/platform-engineering-vs-devops/): How the two differ, signs you need a platform team, and how to start.
+- [Terraform Module Structure for Multi-Environment Setups](https://jarvix.in/blog/terraform-module-structure/): Repository layout, module design rules, state separation and versioning.
+- [Golden Paths](https://jarvix.in/blog/golden-paths/): Designing self-service templates developers adopt willingly.
+- [OpenTelemetry for Beginners](https://jarvix.in/blog/opentelemetry-for-beginners/): The three signals, the Collector and a minimal working pipeline.
+- [Reducing Alert Fatigue](https://jarvix.in/blog/reducing-alert-fatigue/): Auditing alerts, alerting on symptoms and SLOs, and routing properly.
+- [On-Prem to Cloud Migration: The 7 Rs Explained](https://jarvix.in/blog/cloud-migration-strategies-7-rs/): When to use each strategy and how to plan migration waves.
+- [Using AI Agents for Incident Analysis](https://jarvix.in/blog/ai-agents-for-incident-analysis/): Reference architecture, tools, guardrails and rollout.
+- [Terraform vs OpenTofu](https://jarvix.in/blog/terraform-vs-opentofu/): Licensing, features, ecosystem and how to choose and migrate.
+- [Building an AI Agent Platform: Nine Building Blocks](https://jarvix.in/blog/ai-agent-platform-building-blocks/): Options across AWS, Azure and open source.
+- [Building an AI Knowledge Base on AWS](https://jarvix.in/blog/ai-knowledge-base-aws-bedrock/): GitHub, S3, Bedrock Knowledge Bases and S3 Vectors.

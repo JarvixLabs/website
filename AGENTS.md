@@ -46,7 +46,7 @@ Guidance for AI coding agents working on this repo. See `README.md` for structur
 
 ## Blog
 
-- Posts live in `blog/<slug>/index.html`; follow "Adding a blog post" in README.md and keep `blog/index.html`, the home page "Latest from the blog" section and `sitemap.xml` in sync.
+- Posts live in `blog/<slug>/index.html`; follow "Adding a blog post" in README.md and keep `blog/index.html`, the home page "Latest from the blog" section, `sitemap.xml` and `llms.txt` in sync.
 - Byline "Jarvix Engineering". The first eight posts were deliberately back-dated (1 Sep to 26 Nov 2026) at the owner's request.
 - Each post has a "Tools covered" row and at least one diagram. Diagrams are inline SVG in site colours (see "Theme" for the dark-mode palette rules) (min-width 620px, scrolling sideways on small screens).
 - Tool logos live in `assets/logos/`. CNCF project logos come from the official github.com/cncf/artwork repo. Other brands come from Simple Icons, coloured with the official brand colour. Use logos only in diagrams and tool rows, not scattered through text. Scan new SVGs for scripts or external links before adding them.

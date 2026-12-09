@@ -18,6 +18,7 @@ Plain HTML + CSS, no build step, hosted on GitHub Pages at <https://jarvix.in>.
 | `services.html`, `about.html` | | Tiny redirect pages so old `.html` links still reach `/services/` and `/about/` (GitHub Pages cannot send a real redirect). Not in the sitemap and skipped by `check.py` |
 | `404.html` | any missing URL | Branded not-found page (served automatically by GitHub Pages, `noindex`) |
 | `sitemap.xml`, `robots.txt` | | For search engines; list every public page |
+| `llms.txt` | | Plain-language site summary for AI tools (services, pages, blog posts). Update it when a service or blog post is added |
 | `check.py` | | Pre-push checks: run `python3 check.py` (identical header/footer, links, anchors, sitemap, blog filter chips) |
 | `style.css` | | Shared styles; brand colours are CSS variables in `:root` |
 | `theme.js` | | Light/dark switch: sets `data-theme` on `<html>` (saved in localStorage, default dark) and adds the sun/moon button to the header. Linked in the `<head>` of every page |
@@ -91,7 +92,7 @@ Then enable **Enforce HTTPS** in the Pages settings.
 2. In the copy, update `<title>`, meta description, canonical and `og:` URLs, both JSON-LD blocks (BlogPosting and BreadcrumbList), the breadcrumb, heading, date, read time, "Tools covered" and "Topics" chips, article body, the "On this page" sidebar, the "Need help with..." service link and the "More from the blog" links.
 3. Add a card at the top of `blog/index.html`.
 4. Update "Latest from the blog" on `index.html` to show the three newest posts.
-5. Add the URL to `sitemap.xml` with a `<lastmod>` date.
+5. Add the URL to `sitemap.xml` with a `<lastmod>` date, and add a one-line entry to `llms.txt`.
 6. Add a card's `data-tags` (tag slugs) so the topic filter on `/blog/?tag=...` finds it, and link the post from the matching service's "Related reading" on `services/index.html`.
 
 Posts are bylined "Jarvix Engineering".
