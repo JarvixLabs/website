@@ -18,6 +18,7 @@ Plain HTML + CSS, no build step, hosted on GitHub Pages at <https://jarvix.in>.
 | `services.html`, `about.html` | | Tiny redirect pages so old `.html` links still reach `/services/` and `/about/` (GitHub Pages cannot send a real redirect). Not in the sitemap and skipped by `check.py` |
 | `404.html` | any missing URL | Branded not-found page (served automatically by GitHub Pages, `noindex`) |
 | `sitemap.xml`, `robots.txt` | | For search engines; list every public page |
+| `careers/` | | Careers: a vertical list of open jobs, and one child page per job (`careers/senior-devops-engineer/`, `lead-devops-engineer/`, `principal-devops-engineer/`) with the job description and a `careers@jarvix.in` apply button. Deliberately minimal |
 | `llms.txt` | | Plain-language site summary for AI tools (services, pages, blog posts). Update it when a service or blog post is added |
 | `check.py` | | Pre-push checks: run `python3 check.py` (identical header/footer, links, anchors, sitemap, blog filter chips) |
 | `style.css` | | Shared styles; brand colours are CSS variables in `:root` |

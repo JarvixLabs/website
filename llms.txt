@@ -9,6 +9,10 @@
 - [About](https://jarvix.in/about/): Mission, principles, engagement models and leadership (Kushal Gangan, Founder and CEO; Hardik Boob, Co-founder and COO).
 - [Contact](https://jarvix.in/contact/): Book a consultation.
 - [Blog](https://jarvix.in/blog/): Practical engineering guides from Jarvix Engineering.
+- [Careers](https://jarvix.in/careers/): Open jobs. Apply at careers@jarvix.in.
+  - [Senior DevOps Engineer](https://jarvix.in/careers/senior-devops-engineer/): 4 to 6 years of experience, Pune.
+  - [Lead DevOps Engineer](https://jarvix.in/careers/lead-devops-engineer/): 6 to 9 years of experience, Pune.
+  - [Principal DevOps Engineer](https://jarvix.in/careers/principal-devops-engineer/): 10 to 15 years of experience, Pune.
 - [Privacy policy](https://jarvix.in/privacy/): How the site handles data.
 
 ## Services

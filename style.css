@@ -293,3 +293,17 @@ form input,form textarea{background:var(--panel);color:var(--head);border-color:
 .person h3 a.social{display:inline-flex;vertical-align:middle;margin-left:6px}
 
 :root[data-theme=dark]{color-scheme:dark}:root[data-theme=light]{color-scheme:light}
+
+/* careers pages */
+.crumb{margin:0 0 12px}.crumb a{color:var(--link);font-weight:600;text-decoration:none}
+.jd{max-width:760px}.jd h2{font-size:1.4rem;margin:0 0 12px}.jd h2:not(:first-child){margin-top:40px}
+.jd ul{margin:0;padding-left:1.2em}.jd li{margin-bottom:.6em}.jd li::marker{color:var(--link)}
+.card .meta{color:var(--muted);font-size:.9rem}
+.jobs{display:flex;flex-direction:column;gap:16px;margin-top:28px}
+.job{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 28px;background:var(--panel);border:1px solid var(--edge);border-radius:16px;text-decoration:none;color:var(--ink)}
+.job:hover{border-color:var(--link)}
+.job h3{margin:0 0 6px;color:var(--head);font-size:1.2rem}
+.job p{margin:0 0 4px}
+.job .go{color:var(--link);font-weight:600;white-space:nowrap}
+.note{margin-top:28px}
+@media(max-width:600px){.job{flex-direction:column;align-items:flex-start;gap:12px}}
