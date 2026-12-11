@@ -97,6 +97,12 @@ The site has a light and a dark theme with a sun/moon switch in the header. Anyt
 - Photos live in `assets/team/Kushal.jpg` and `assets/team/Hardik.jpg` (exact capitals, GitHub Pages is case-sensitive), square and about 400 px. If a file is missing the card shows initials; `check.py` allows missing files under `assets/team/`.
 - The LinkedIn mark is `assets/logos/linkedin.svg` (Simple Icons, brand blue `#0A66C2`).
 
+## Booking a call (Calendly)
+
+- The Contact page has a "Talk to us" card with one "Book a consultation" button (the site's main button wording) that opens `https://calendly.com/kushalgangan-jarvix/30min`, a single Calendly event the owner set up to offer both 15 and 30 minute durations inside the calendar. The owner prefers the calendar to offer both, not two site buttons, and does not want a note about lazy loading on the page. The Calendly account is on the free plan, signed in with their personal Google Calendar.
+- Calendly's script and stylesheet are loaded **only when a visitor clicks a button** (a pop-up opens). No third-party request happens on page load, which keeps the "no third-party requests" rule true until the visitor chooses to book. Without JS, or if Calendly is blocked, the links open the booking page in a new tab.
+- The privacy policy discloses Calendly. Keep that sentence if the booking buttons stay; if Calendly is removed, remove the sentence too. Never put a token or API key in the repo; only public booking links belong here.
+
 ## Contact form
 
 Web3Forms with a public access key, which is safe in client HTML. The free plan only redirects to same-domain URLs,

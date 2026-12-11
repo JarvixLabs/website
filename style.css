@@ -307,3 +307,4 @@ form input,form textarea{background:var(--panel);color:var(--head);border-color:
 .job .go{color:var(--link);font-weight:600;white-space:nowrap}
 .note{margin-top:28px}
 @media(max-width:600px){.job{flex-direction:column;align-items:flex-start;gap:12px}}
+.card .book{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 0}

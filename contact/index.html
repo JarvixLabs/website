@@ -98,6 +98,13 @@
       </div>
       <div>
         <div class="card" style="margin-bottom:24px">
+          <h3>Talk to us</h3>
+          <p>Prefer to talk? Pick a 15 or 30 minute slot.</p>
+          <p class="book">
+            <a href="https://calendly.com/kushalgangan-jarvix/30min" class="btn" data-calendly rel="noopener" target="_blank">Book a consultation</a>
+          </p>
+        </div>
+        <div class="card" style="margin-bottom:24px">
           <h3>Email</h3>
           <p><a href="mailto:contact@jarvix.in">contact@jarvix.in</a></p>
         </div>
@@ -110,6 +117,31 @@
           <p>Platform Engineering · DevOps &amp; CI/CD · SRE · Observability · AI Platforms &amp; Agents · MLOps · Cloud Migration &amp; Optimisation · DevSecOps &amp; Cloud Security · Engineering Maturity Assessment</p>
         </div>
       </div>
+        <script>
+          // Calendly loads only when a visitor clicks a booking button, so no third-party request is made on page load.
+          // Without JS (or if Calendly is blocked) the links simply open the booking page in a new tab.
+          (function () {
+            var loaded;
+            function load() {
+              return loaded || (loaded = new Promise(function (ok, fail) {
+                var l = document.createElement('link');
+                l.rel = 'stylesheet'; l.href = 'https://assets.calendly.com/assets/external/widget.css';
+                document.head.appendChild(l);
+                var sc = document.createElement('script');
+                sc.src = 'https://assets.calendly.com/assets/external/widget.js';
+                sc.onload = ok; sc.onerror = fail;
+                document.head.appendChild(sc);
+              }));
+            }
+            document.querySelectorAll('a[data-calendly]').forEach(function (a) {
+              a.addEventListener('click', function (e) {
+                e.preventDefault();
+                load().then(function () { Calendly.initPopupWidget({ url: a.href }); })
+                      .catch(function () { window.open(a.href, '_blank', 'noopener'); });
+              });
+            });
+          })();
+        </script>
     </div>
   </section>
 </main>
