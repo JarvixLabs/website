@@ -6,7 +6,7 @@
 
 - [Home](https://jarvix.in/): Overview of Jarvix and its services.
 - [Services](https://jarvix.in/services/): The nine services in three groups, with what each includes.
-- [About](https://jarvix.in/about/): Mission, principles, engagement models and leadership (Kushal Gangan, Founder and CEO; Hardik Boob, Co-founder and COO).
+- [About](https://jarvix.in/about/): Mission, principles, engagement models and leadership (Kushal Gangan, Founder; Hardik Boob, Co-founder).
 - [Contact](https://jarvix.in/contact/): Book a consultation.
 - [Blog](https://jarvix.in/blog/): Practical engineering guides from Jarvix Engineering.
 - [Careers](https://jarvix.in/careers/): Open jobs. Apply at careers@jarvix.in.

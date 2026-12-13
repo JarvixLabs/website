@@ -93,7 +93,7 @@ The site has a light and a dark theme with a sun/moon switch in the header. Anyt
 
 ## About page and team photos
 
-- Leadership cards: Kushal Gangan, Founder and CEO (LinkedIn logo link beside the name); Hardik Boob, Co-founder and COO (no link, at the owner's request). No bios, only name and title. Don't invent duties or history for either person.
+- Leadership cards: Kushal Gangan, Founder (LinkedIn logo link beside the name); Hardik Boob, Co-founder (no link, at the owner's request). No bios, only name and title. No CEO or COO titles: the owner has not formally decided positions yet, so add them only when asked. Don't invent duties or history for either person.
 - Photos live in `assets/team/Kushal.jpg` and `assets/team/Hardik.jpg` (exact capitals, GitHub Pages is case-sensitive), square and about 400 px. If a file is missing the card shows initials; `check.py` allows missing files under `assets/team/`.
 - The LinkedIn mark is `assets/logos/linkedin.svg` (Simple Icons, brand blue `#0A66C2`).
 
