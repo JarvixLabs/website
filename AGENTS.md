@@ -105,7 +105,7 @@ The site has a light and a dark theme with a sun/moon switch in the header. Anyt
 
 ## Booking a call (Calendly)
 
-- The Contact page has a "Talk to us" card with one "Book a consultation" button (the site's main button wording) that opens `https://calendly.com/kushalgangan-jarvix/30min`, a single Calendly event. It offers 15 minutes only (checked 30 Dec 2026), so the page says 15; if the owner adds 30 minutes in Calendly, change the text back. The owner prefers one button with durations chosen in the calendar, not two site buttons, and does not want a note about lazy loading on the page. The Calendly account is on the free plan, signed in with their personal Google Calendar.
+- The Contact page has a "Talk to us" card with one "Book a consultation" button (the site's main button wording) that opens `https://calendly.com/kushalgangan-jarvix/30min`, a single Calendly event. The owner does not want call durations mentioned on the site; visitors see them in Calendly. The owner prefers one button with durations chosen in the calendar, not two site buttons, and does not want a note about lazy loading on the page. The Calendly account is on the free plan, signed in with their personal Google Calendar.
 - Calendly's script and stylesheet are loaded **only when a visitor clicks a button** (a pop-up opens). No third-party request happens on page load, which keeps the "no third-party requests" rule true until the visitor chooses to book. Without JS, or if Calendly is blocked, the links open the booking page in a new tab.
 - The privacy policy discloses Calendly. Keep that sentence if the booking buttons stay; if Calendly is removed, remove the sentence too. Never put a token or API key in the repo; only public booking links belong here.
 

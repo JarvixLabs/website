@@ -104,7 +104,7 @@ As of 30 December 2026. Resume from here, and remove items as they are done.
 
 **Do first**
 - [ ] Contact form: delivery with all new fields is confirmed from the local copy (30 December 2026). Send one more from <https://jarvix.in/contact/>; automated tests are blocked by Web3Forms' bot check (403), so test in a normal browser.
-- [ ] Calendly: add a 30 minute option if wanted, then change "15 minute slot" on the Contact page.
+- [ ] Calendly: add a 30 minute option if wanted (the site mentions no duration).
 - [ ] Google Search Console and Bing: resubmit `sitemap.xml` and request indexing for `/assessment/`.
 - [ ] LinkedIn company page: logo, overview and website button.
 
