@@ -84,19 +84,19 @@ section.soft { background: var(--soft); border-top: 1px solid var(--line); borde
 /* contact */
 .contact { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; }
 form label { display: block; font-weight: 600; color: var(--navy); margin: 0 0 6px; font-size: .95rem; }
-form input, form textarea { width: 100%; padding: 12px 14px; border: 1px solid #cdd8e2; border-radius: 6px; font: inherit; margin-bottom: 18px; background: #fff; }
-form input:focus, form textarea:focus { outline: 2px solid var(--cyan); border-color: var(--cyan); }
+form input, form textarea, form select { width: 100%; padding: 12px 14px; border: 1px solid #cdd8e2; border-radius: 6px; font: inherit; margin-bottom: 18px; background: #fff; }
+form input:focus, form textarea:focus, form select:focus { outline: 2px solid var(--cyan); border-color: var(--cyan); }
 form textarea { min-height: 160px; resize: vertical; }
 .hidden { display: none; }
 
 /* footer */
 footer { border-top: 1px solid var(--line); padding: 48px 0 28px; font-size: .95rem; color: var(--muted); }
 footer .cols { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; }
-footer img { height: 34px; margin-bottom: 10px; }
+footer img { height: 34px; width: auto; margin-bottom: 10px; }
 footer a { color: var(--muted); text-decoration: none; display: block; margin-bottom: 6px; }
 footer a:hover { color: var(--cyan-text); }
 footer .tagline { color: var(--navy); font-weight: 600; margin-bottom: .4em; }
-footer h4 { color: var(--navy); margin: 0 0 10px; font-size: .95rem; }
+footer h3 { color: var(--navy); margin: 0 0 10px; font-size: .95rem; }
 footer .copy { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); font-size: .85rem; }
 
 @media (max-width: 800px) {
@@ -206,7 +206,7 @@ header .btn{padding:10px 20px}
 .cta{background:radial-gradient(circle at 50% 0%,rgba(41,171,226,.35),transparent 60%),#0b2a45;color:#cfe3f1}
 .cta h2{color:#fff}
 footer{background:var(--soft);color:var(--muted);border-color:var(--edge)}
-footer h4,footer .tagline{color:var(--head)}footer a{color:var(--muted)}footer a:hover{color:var(--link)}
+footer h3,footer .tagline{color:var(--head)}footer a{color:var(--muted)}footer a:hover{color:var(--link)}
 footer .copy{border-color:var(--edge)}
 .theme-toggle{width:40px;height:40px;border-radius:50%;border:1px solid var(--hline);background:transparent;color:var(--hink);font-size:1.15rem;line-height:1;cursor:pointer;display:grid;place-items:center}
 .theme-toggle:hover{border-color:var(--hact)}
@@ -233,7 +233,7 @@ h3{font-weight:600}
 .article blockquote{background:var(--soft)}
 .article :not(pre)>code{background:var(--soft);border-color:var(--edge)}
 .article table th,.article table td{border-bottom-color:var(--edge)}
-form input,form textarea{background:var(--panel);color:var(--head);border-color:var(--edge)}
+form input,form textarea,form select{background:var(--panel);color:var(--head);border-color:var(--edge)}
 .diagram .scroll{background:#fff;border-color:var(--edge)}
 .diagram figcaption{color:var(--muted)}
 
@@ -308,3 +308,6 @@ form input,form textarea{background:var(--panel);color:var(--head);border-color:
 .note{margin-top:28px}
 @media(max-width:600px){.job{flex-direction:column;align-items:flex-start;gap:12px}}
 .card .book{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 0}
+.meta a.author{display:inline-flex;align-items:center;gap:8px;vertical-align:middle;color:var(--head);font-weight:600}.meta a.author img{border-radius:50%}.meta a.author img.in{border-radius:0}
+ul.ticks{max-width:780px;padding-left:20px;margin-top:20px}ul.ticks li{margin-bottom:12px;color:var(--muted)}.card p+p{margin-top:12px}
+footer h3{font-weight:700;letter-spacing:normal}.contact .card h2{font-size:1.2rem;font-weight:600;letter-spacing:normal}

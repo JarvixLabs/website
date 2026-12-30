@@ -9,14 +9,14 @@ Plain HTML + CSS, no build step, hosted on GitHub Pages at <https://jarvix.in>.
 |---|---|---|
 | `index.html` | `/` | Home: hero, services overview, how we work, why Jarvix, who we work with |
 | `services/` | `/services/` | 9 services in three groups (Build & deliver, Run & secure, AI & advisory), each with an anchor (`#platform`, `#devops`, `#sre`, `#observability`, `#ai`, `#mlops`, `#cloud`, `#security`, `#maturity`) |
-| `about/` | `/about/` | Mission, principles, engagement models |
+| `assessment/` | `/assessment/` | Engineering Maturity Assessment, the entry offer |
+| `about/` | `/about/` | Mission, leadership, principles |
 | `contact/index.html` | `/contact/` | Contact form (Web3Forms), email, office address |
 | `thank-you/index.html` | `/thank-you/` | Shown after a successful form submission (`noindex`) |
 | `privacy/index.html` | `/privacy/` | Privacy policy (DPDP Act 2023) |
 | `blog/index.html` | `/blog/` | Blog listing, newest first |
 | `blog/<slug>/index.html` | `/blog/<slug>/` | One folder per article |
-| `services.html`, `about.html` | | Tiny redirect pages so old `.html` links still reach `/services/` and `/about/` (GitHub Pages cannot send a real redirect). Not in the sitemap and skipped by `check.py` |
-| `404.html` | any missing URL | Branded not-found page (served automatically by GitHub Pages, `noindex`) |
+| `404.html` | any missing URL | Branded not-found page (served automatically by GitHub Pages, `noindex`; also forwards old `/about.html` and `/services.html` links) |
 | `sitemap.xml`, `robots.txt` | | For search engines; list every public page |
 | `careers/` | | Careers: a vertical list of open jobs, and one child page per job (`careers/senior-devops-engineer/`, `lead-devops-engineer/`, `principal-devops-engineer/`) with the job description and a `careers@jarvix.in` apply button. Deliberately minimal |
 | `llms.txt` | | Plain-language site summary for AI tools (services, pages, blog posts). Update it when a service or blog post is added |
@@ -93,7 +93,7 @@ Then enable **Enforce HTTPS** in the Pages settings.
 2. In the copy, update `<title>`, meta description, canonical and `og:` URLs, both JSON-LD blocks (BlogPosting and BreadcrumbList), the breadcrumb, heading, date, read time, "Tools covered" and "Topics" chips, article body, the "On this page" sidebar, the "Need help with..." service link and the "More from the blog" links.
 3. Add a card at the top of `blog/index.html`.
 4. Update "Latest from the blog" on `index.html` to show the three newest posts.
-5. Add the URL to `sitemap.xml` with a `<lastmod>` date, and add a one-line entry to `llms.txt`.
+5. Add the URL to `sitemap.xml` with a `<lastmod>` date, add an `<item>` to `feed.xml`, and add a one-line entry to `llms.txt`.
 6. Add a card's `data-tags` (tag slugs) so the topic filter on `/blog/?tag=...` finds it, and link the post from the matching service's "Related reading" on `services/index.html`.
 
-Posts are bylined "Jarvix Engineering".
+Posts are bylined Kushal Gangan, with photo and LinkedIn link.

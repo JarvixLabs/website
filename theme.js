@@ -3,6 +3,7 @@ var d=document.documentElement,k='jarvix-theme';
 function get(){try{return localStorage.getItem(k)}catch(e){return null}}
 d.setAttribute('data-theme',get()||'dark');
 document.addEventListener('DOMContentLoaded',function(){
+var c=document.querySelector('footer .copy');if(c)c.textContent=c.textContent.replace(/\d{4}/,new Date().getFullYear());
 var nav=document.querySelector('header nav'),b=document.createElement('button');
 if(!nav)return;
 b.type='button';b.className='theme-toggle';

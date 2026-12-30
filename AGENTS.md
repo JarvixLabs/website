@@ -12,7 +12,7 @@ Guidance for AI coding agents working on this repo. See `README.md` for structur
 - **Keep it plain HTML/CSS.** No frameworks, build tools or dependencies. Header and footer are duplicated in every
   page, so update every HTML file (`index.html`, `services/`, `about/`, `contact/`, `thank-you/`, `privacy/`, `blog/` and each post).
 - Use root-absolute links and asset paths (`/style.css`, `/contact/`).
-- **Clean URLs:** every page is a folder with an `index.html` (`/services/`, `/about/`, `/contact/`), never `name.html`, so the address bar shows `jarvix.in/services/`. Link to `/services/#anchor`, not `/services.html#anchor`. The root `services.html` and `about.html` are redirect stubs for old links only; don't link to them.
+- **Clean URLs:** every page is a folder with an `index.html` (`/services/`, `/about/`, `/contact/`), never `name.html`, so the address bar shows `jarvix.in/services/`. Link to `/services/#anchor`, not `/services.html#anchor`. Don't add root `about.html` or `services.html` stubs: GitHub Pages serves them for `/about` and `/services` (a noindex page instead of the real one). `404.html` forwards the old `.html` links.
 - Run `python3 check.py` before reporting a change as done; it must print `OK`. Fonts are self-hosted (`assets/fonts/`), so don't add Google Fonts or other third-party requests (the privacy policy says there are none).
 - Before reporting a change as done, serve locally (`python3 -m http.server`) and check the pages load. Screenshot
   with headless Chrome when the layout changes.
@@ -44,10 +44,16 @@ Guidance for AI coding agents working on this repo. See `README.md` for structur
 - **Tagline:** "Engineering at the intersection of cloud and AI" (a nod to the X in the logo). It appears under the
   footer logo on every page.
 
+## Assessment page and engagement models
+
+- `/assessment/` holds the detail of the Engineering Maturity Assessment; the home page and the Services block summarise it and link there. No price or duration until the owner gives them.
+- Engagement models live on `/services/#engagements`, not on About.
+- The example engagements on Services are illustrative: keep the "not client case studies" line, with no timelines or results.
+
 ## Blog
 
-- Posts live in `blog/<slug>/index.html`; follow "Adding a blog post" in README.md and keep `blog/index.html`, the home page "Latest from the blog" section, `sitemap.xml` and `llms.txt` in sync.
-- Byline "Jarvix Engineering". The first eight posts were deliberately back-dated (1 Sep to 26 Nov 2026) at the owner's request.
+- Posts live in `blog/<slug>/index.html`; follow "Adding a blog post" in README.md and keep `blog/index.html`, the home page "Latest from the blog" section, `sitemap.xml`, `feed.xml` and `llms.txt` in sync. When a post's content is corrected, set `dateModified`, the visible "Updated" date and the sitemap `<lastmod>`.
+- Byline: Kushal Gangan with photo and LinkedIn link (`.author` in each post, `Person` in the JSON-LD). The first eight posts were deliberately back-dated (1 Sep to 26 Nov 2026) at the owner's request.
 - Each post has a "Tools covered" row and at least one diagram. Diagrams are inline SVG in site colours (see "Theme" for the dark-mode palette rules) (min-width 620px, scrolling sideways on small screens).
 - Tool logos live in `assets/logos/`. CNCF project logos come from the official github.com/cncf/artwork repo. Other brands come from Simple Icons, coloured with the official brand colour. Use logos only in diagrams and tool rows, not scattered through text. Scan new SVGs for scripts or external links before adding them.
 - Write genuinely useful, specific, practical content: no filler, no invented client stories or statistics, no long dashes.
