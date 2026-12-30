@@ -97,3 +97,29 @@ Then enable **Enforce HTTPS** in the Pages settings.
 6. Add a card's `data-tags` (tag slugs) so the topic filter on `/blog/?tag=...` finds it, and link the post from the matching service's "Related reading" on `services/index.html`.
 
 Posts are bylined Kushal Gangan, with photo and LinkedIn link.
+
+## Pending work
+
+As of 30 December 2026. Resume from here, and remove items as they are done.
+
+**Do first**
+- [ ] Contact form: delivery with all new fields is confirmed from the local copy (30 December 2026). Send one more from <https://jarvix.in/contact/>; automated tests are blocked by Web3Forms' bot check (403), so test in a normal browser.
+- [ ] Calendly: add a 30 minute option if wanted, then change "15 minute slot" on the Contact page.
+- [ ] Google Search Console and Bing: resubmit `sitemap.xml` and request indexing for `/assessment/`.
+- [ ] LinkedIn company page: logo, overview and website button.
+
+**Needs the owner's facts** (add nothing until supplied, and no visible placeholders)
+- [ ] About: each founder's years of experience, past environments and certifications, plus an "Our experience" block by domain and tool (team experience, not client work).
+- [ ] FAQ: early-stage startups, working in a client's cloud account, NDAs, time zones.
+- [ ] Founding-client offer (home and Services).
+- [ ] Assessment price and duration; typical durations for the engagement models; whether to offer an SRE support retainer.
+- [ ] Careers: "Why join Jarvix" and hiring process, once actively hiring.
+
+**Later**
+- [ ] Newsletter signup (provider not chosen).
+- [ ] Blog: author role and short bio with a link to About.
+- [ ] Blog posts on the maturity assessment and DevSecOps; per-post share images.
+- [ ] Company CIN in the footer (confirm with the CA).
+- [ ] Trademark search for "Jarvix".
+
+**Decided against for now:** map and phone number (the office is a home address), WebP images, and a single author data file (there is no build step).
