@@ -43,6 +43,10 @@ blog = read["blog/index.html"]
 used = {t for tags in re.findall(r'data-tags="([^"]+)"', blog) for t in tags.split()}
 errors += [f"blog filter chip '{c}' matches no post" for c in re.findall(r'data-tag="([^"]+)"', blog) if c and c not in used]
 
+# the RSS feed lists every post
+feed = open("feed.xml").read()
+errors += [f"feed.xml: {p} is missing" for p in pages if p.startswith("blog/") and p != "blog/index.html" and url(p) + "<" not in feed]
+
 # no third-party font requests (privacy policy promises none)
 errors += [f"{p}: missing <script src=\"/theme.js\">" for p, s in read.items() if "/theme.js" not in s]
 errors += [f"{p}: loads Google Fonts" for p, s in read.items() if "fonts.googleapis.com" in s]
